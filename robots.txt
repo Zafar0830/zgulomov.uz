@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://zgportfolio.netlify.app/sitemap.xml
+

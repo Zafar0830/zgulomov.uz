@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RJ45 Ethernet Scroll-Driven Landing Animation | GSAP & ScrollTrigger</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Fira Code -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- =========================================================================
+       CSS SOZLAMALARI VA O'ZGARUVCHILARI (Oson moslashtirish uchun)
+       ========================================================================= -->
+  <style>
+    :root {
+      /* Asosiy ranglar va neon aksentlar */
+      --bg-dark: #070a13;
+      --bg-card: rgba(15, 23, 42, 0.85);
+      --cable-color: #0ea5e9;        /* RJ45 kabelning asosiy ko'k rangi (yoki #facc15 sariq) */
+      --cable-highlight: #38bdf8;    /* Kabel ustidagi 3D yorug'lik chizig'i */
+      --accent-cyan: #00f0ff;        /* Neon kiber ko'k */
+      --accent-emerald: #10b981;     /* "Internet UP" yashil signali */
+      --accent-amber: #f59e0b;       /* Miltillovchi faollik signali */
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'Fira Code', monospace;
+
+      /* Scroll animatsiyasi davomiyligi */
+      --scroll-length: 300vh;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 50% 20%, rgba(14, 165, 233, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.08) 0%, transparent 45%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    }
+
+    /* 1. Header & Live Telemetry */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(1.5rem, 4vw, 4rem);
+      z-index: 100;
+      background: rgba(7, 10, 19, 0.7);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-logo .logo-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--cable-color);
+      box-shadow: 0 0 12px var(--cable-color);
+    }
+
+    .header-status {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ef4444; /* Boshida uzilgan (qizil) */
+      box-shadow: 0 0 8px #ef4444;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+
+    .status-dot.connected {
+      background: var(--accent-emerald);
+      box-shadow: 0 0 10px var(--accent-emerald);
+    }
+
+    /* 2. Scroll Stage & Viewport */
+    .scroll-stage-wrapper {
+      position: relative;
+      width: 100%;
+    }
+
+    .pin-viewport {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Scroll ko'rsatgichi */
+    .scroll-hint {
+      position: absolute;
+      bottom: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+      z-index: 20;
+      pointer-events: none;
+      transition: opacity 0.4s;
+    }
+
+    .mouse-icon {
+      width: 22px;
+      height: 34px;
+      border: 2px solid var(--text-muted);
+      border-radius: 12px;
+      position: relative;
+    }
+
+    .mouse-wheel {
+      width: 4px;
+      height: 6px;
+      background: var(--cable-color);
+      border-radius: 2px;
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: wheelBounce 1.8s infinite;
+    }
+
+    @keyframes wheelBounce {
+      0% { top: 6px; opacity: 1; }
+      100% { top: 18px; opacity: 0; }
+    }
+
+    /* 3. Asosiy SVG Sahna */
+    .stage-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .svg-text-mono {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.04em;
+    }
+
+    /* Hero Rasm HTML Karta */
+    .hero-card-html {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%);
+      border: 2px solid rgba(14, 165, 233, 0.35);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6), 0 0 35px rgba(14, 165, 233, 0.2);
+    }
+
+    .hero-image-tag {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .hero-card-badge {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(7, 10, 19, 0.85);
+      backdrop-filter: blur(8px);
+      padding: 0.3rem 0.8rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(14, 165, 233, 0.3);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--cable-highlight);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .data-pulse-dot {
+      filter: drop-shadow(0 0 8px #00f0ff);
+      opacity: 0;
+    }
+
+    /* 4. Keyingi Kontent Bo'limi (3-BOSQICH) */
+    .next-content-section {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      background: #090d16;
+      padding: 6rem clamp(1.5rem, 5vw, 6rem);
+      z-index: 30;
+      border-top: 1px solid rgba(14, 165, 233, 0.3);
+      box-shadow: 0 -20px 50px rgba(0, 0, 0, 0.8);
+    }
+
+    .content-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 9999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: var(--accent-emerald);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 50%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .section-desc {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 650px;
+      margin-bottom: 3.5rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 2rem;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cable-color), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(14, 165, 233, 0.4);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), 0 0 25px rgba(14, 165, 233, 0.15);
+    }
+
+    .service-card:hover::before {
+      opacity: 1;
+    }
+
+    .card-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: rgba(14, 165, 233, 0.15);
+      border: 1px solid rgba(14, 165, 233, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: var(--cable-highlight);
+      margin-bottom: 1.25rem;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .card-text {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* Accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      .mouse-wheel { animation: none; }
+      .scroll-stage-wrapper { min-height: auto; }
+      .pin-viewport { height: auto; padding: 4rem 1rem; }
+    }
+  </style>
+
+  <!-- =========================================================================
+       GSAP 3 & SCROLLTRIGGER & MOTIONPATH PLUGIN (cdnjs.cloudflare.com)
+       ========================================================================= -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js"></script>
+</head>
+<body>
+
+  <!-- Sayt Sarlavhasi / Status Paneli -->
+  <header class="site-header">
+    <div class="brand-logo">
+      <span class="logo-dot"></span>
+      <span>NetPulse<span style="color: var(--cable-color);">.io</span></span>
+    </div>
+    <div class="header-status">
+      <span class="status-dot" id="header-status-dot"></span>
+      <span id="header-status-text">OFFLINE</span>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       SCROLL BILAN BOSHQARILADIGAN PIN SEKTSİYASI (2-BOSQICH)
+       ========================================================================= -->
+  <div class="scroll-stage-wrapper" id="scroll-wrapper">
+    <section class="pin-viewport" id="pin-viewport">
+
+      <!-- =====================================================================
+           BOSHQARUVCHI INLINE SVG (VIEWBOX: 1200 x 900)
+           Hero Rasm, RJ45 Kabeli, Konnektor va Noutbuk bitta koordinata tizimida
+           ===================================================================== -->
+      <svg class="stage-svg" id="stage-svg" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <linearGradient id="cableGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#38bdf8" />
+            <stop offset="50%" stop-color="#0ea5e9" />
+            <stop offset="100%" stop-color="#0369a1" />
+          </linearGradient>
+
+          <linearGradient id="goldPinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#fef08a" />
+            <stop offset="50%" stop-color="#eab308" />
+            <stop offset="100%" stop-color="#a16207" />
+          </linearGradient>
+
+          <linearGradient id="rj45BodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="rgba(255, 255, 255, 0.45)" />
+            <stop offset="35%" stop-color="rgba(56, 189, 248, 0.25)" />
+            <stop offset="100%" stop-color="rgba(15, 23, 42, 0.65)" />
+          </linearGradient>
+
+          <linearGradient id="screenBgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#0f172a" />
+            <stop offset="100%" stop-color="#020617" />
+          </linearGradient>
+
+          <linearGradient id="laptopBodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#334155" />
+            <stop offset="50%" stop-color="#1e293b" />
+            <stop offset="100%" stop-color="#0f172a" />
+          </linearGradient>
+
+          <filter id="glow-cyan" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="6" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+
+          <filter id="glow-emerald" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="8" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- -------------------------------------------------------------------
+             A. HERO RASM GURUHI (ForeignObject - HTML <img> o'rnatilgan)
+             ------------------------------------------------------------------- -->
+        <g id="hero-image-group" transform-origin="600 260">
+          <rect x="436" y="146" width="328" height="228" rx="26" fill="none" stroke="rgba(14, 165, 233, 0.4)" stroke-width="2" filter="url(#glow-cyan)" />
+          
+          <foreignObject x="440" y="150" width="320" height="220">
+            <div class="hero-card-html" xmlns="http://www.w3.org/1999/xhtml">
+              <!-- FOYDALANUVCHI UCHUN ASOSIY RASM (hero.jpg):
+                   Rasm topilmasa, inline kiber-tarmoq placeholderi avtomatik ko'rinadi -->
+              <img src="hero.jpg" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'320\' height=\'220\' viewBox=\'0 0 320 220\'><rect width=\'320\' height=\'220\' fill=\'%230f172a\'/><text x=\'50%25\' y=\'45%25\' font-family=\'sans-serif\' font-size=\'14\' fill=\'%2338bdf8\' font-weight=\'bold\' text-anchor=\'middle\'>CORE NETWORK GATEWAY</text><text x=\'50%25\' y=\'62%25\' font-family=\'monospace\' font-size=\'11\' fill=\'%2394a3b8\' text-anchor=\'middle\'>hero.jpg placeholder</text><circle cx=\'160\' cy=\'170\' r=\'12\' fill=\'%230ea5e9\' opacity=\'0.3\'/><circle cx=\'160\' cy=\'170\' r=\'5\' fill=\'%2300f0ff\'/></svg>';" alt="Hero Server Gateway" class="hero-image-tag" id="hero-img">
+              <span class="hero-card-badge">CORE NETWORK SOURCE</span>
+            </div>
+          </foreignObject>
+
+          <!-- Boshlang'ich tarmoq porti -->
+          <g id="cable-source-port" transform="translate(425, 245)">
+            <rect x="0" y="0" width="18" height="30" rx="4" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5" />
+            <circle cx="9" cy="15" r="4" fill="#10b981" filter="url(#glow-cyan)" />
+          </g>
+        </g>
+
+        <!-- -------------------------------------------------------------------
+             B. YAGONA UZLUKSIZ KABEL PATHI (UNIFIED CONTINUOUS CABLE)
+             Hero rasmdan boshlanib, 1.5 marta o'ralib, to'g'ri noutbuk portiga boradi.
+             ------------------------------------------------------------------- -->
+        <g id="cable-breathing-group">
+          <!-- Asosiy yagona uzluksiz yo'l:
+               (430, 260) -> Spiral 1 -> Spiral 2 -> (405, 260) -> Egri tushish -> (356, 730) -->
+          <path id="cable-path" d="M 430 260 C 430 145, 770 145, 770 260 C 770 380, 420 380, 420 260 C 420 130, 785 130, 785 260 C 785 395, 405 395, 405 260 C 390 420, 260 550, 260 670 C 260 730, 310 730, 356 730" fill="none" stroke="transparent" />
+
+          <!-- Qalin soya -->
+          <path id="cable-render-shadow" d="M 430 260 C 430 145, 770 145, 770 260 C 770 380, 420 380, 420 260 C 420 130, 785 130, 785 260 C 785 395, 405 395, 405 260 C 390 420, 260 550, 260 670 C 260 730, 310 730, 356 730" fill="none" stroke="rgba(0,0,0,0.55)" stroke-width="14" stroke-linecap="round" />
+
+          <!-- Asosiy kabel tanasi -->
+          <path id="cable-render-body" d="M 430 260 C 430 145, 770 145, 770 260 C 770 380, 420 380, 420 260 C 420 130, 785 130, 785 260 C 785 395, 405 395, 405 260 C 390 420, 260 550, 260 670 C 260 730, 310 730, 356 730" fill="none" stroke="url(#cableGrad)" stroke-width="10" stroke-linecap="round" />
+
+          <!-- 3D yorug'lik qirrasi -->
+          <path id="cable-render-highlight" d="M 430 260 C 430 145, 770 145, 770 260 C 770 380, 420 380, 420 260 C 420 130, 785 130, 785 260 C 785 395, 405 395, 405 260 C 390 420, 260 550, 260 670 C 260 730, 310 730, 356 730" fill="none" stroke="var(--cable-highlight)" stroke-width="2.5" stroke-linecap="round" opacity="0.85" />
+
+          <!-- Ma'lumot impulslari (Internet ulanganda kabel bo'ylab oqadi) -->
+          <circle id="pulse-1" class="data-pulse-dot" r="4" fill="#00f0ff" />
+          <circle id="pulse-2" class="data-pulse-dot" r="3.5" fill="#10b981" />
+          <circle id="pulse-3" class="data-pulse-dot" r="3.5" fill="#38bdf8" />
+        </g>
+
+        <!-- -------------------------------------------------------------------
+             C. ANIQ CHIZILGAN RJ45 KONNEKTOR (PLUG)
+             Shaffof polikarbonat, 8 ta oltin kontakt, qisqich, miltillovchi LED
+             ------------------------------------------------------------------- -->
+        <g id="rj45-connector" transform="translate(405, 260)">
+          <!-- Kabel qoplamasi (Strain relief boot) -->
+          <path d="M -26 -7 L -10 -7 L -7 -5 L -7 5 L -10 7 L -26 7 Z" fill="#0284c7" stroke="#0369a1" stroke-width="1" />
+          <line x1="-22" y1="-5" x2="-22" y2="5" stroke="#38bdf8" stroke-width="1" />
+          <line x1="-16" y1="-5" x2="-16" y2="5" stroke="#38bdf8" stroke-width="1" />
+
+          <!-- Shaffof korpus -->
+          <rect x="-8" y="-9" width="30" height="18" rx="2" fill="url(#rj45BodyGrad)" stroke="rgba(255,255,255,0.7)" stroke-width="1.2" />
+
+          <!-- 8 ta oltin kontakt -->
+          <g id="gold-pins" transform="translate(14, -7)">
+            <rect x="0" y="0" width="6" height="1.8" rx="0.5" fill="url(#goldPinGrad)" />
+            <rect x="0" y="2" width="6" height="1.8" rx="0.5" fill="url(#goldPinGrad)" />
+            <rect x="0" y="4" width="6" height="1.8" rx="0.5" fill="url(#goldPinGrad)" />
+            <rect x="0" y="6" width="6" height="1.8" rx="0.5" fill="url(#goldPinGrad)" />
+            <rect x="0" y="8" width="6" height="1.8" rx="0.5" fill="url(#goldPinGrad)" />
+            <rect x="0" y="10" width="6" height="1.8" rx="0.5" fill="url(#goldPinGrad)" />
+            <rect x="0" y="12" width="6" height="1.8" rx="0.5" fill="url(#goldPinGrad)" />
+          </g>
+
+          <!-- Plastik elastik qisqich (Retention clip) -->
+          <path id="connector-clip" d="M -4 -9 C 2 -16, 12 -16, 16 -10 L 12 -9 Z" fill="rgba(56, 189, 248, 0.7)" stroke="#ffffff" stroke-width="1" />
+
+          <!-- Miltillovchi holat LED chiroqchasi -->
+          <circle id="plug-led" cx="2" cy="0" r="2.5" fill="#10b981" filter="url(#glow-emerald)" />
+        </g>
+
+        <!-- -------------------------------------------------------------------
+             D. ZAMONAVIY NOUTBUK (INLINE SVG)
+             Displey, LAN porti va "Internet UP" interfeysi
+             ------------------------------------------------------------------- -->
+        <g id="laptop-group" transform-origin="600 700">
+          
+          <!-- 1. Ekran Qopqog'i va Displey -->
+          <g id="laptop-screen-unit">
+            <rect x="360" y="460" width="480" height="245" rx="14" fill="#0b1120" stroke="#334155" stroke-width="3" />
+            <circle cx="600" cy="468" r="2.5" fill="#475569" />
+            <circle cx="600" cy="468" r="1" fill="#0ea5e9" />
+
+            <rect x="372" y="478" width="456" height="215" rx="6" fill="url(#screenBgGrad)" stroke="#1e293b" stroke-width="1" />
+            
+            <g id="screen-ui" transform="translate(372, 478)">
+              <line x1="0" y1="40" x2="456" y2="40" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
+              <line x1="0" y1="175" x2="456" y2="175" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
+
+              <text x="20" y="26" fill="#94a3b8" class="svg-text-mono" font-size="11">TERMINAL: eth0 (GIGABIT LAN)</text>
+              <circle cx="435" cy="22" r="4" fill="#f43f5e" id="screen-title-dot" />
+
+              <!-- 1-HOLAT: OFFLINE -->
+              <g id="ui-offline">
+                <circle cx="228" cy="95" r="28" fill="rgba(239, 68, 68, 0.1)" stroke="#ef4444" stroke-width="1.5" />
+                <path d="M 220 87 L 236 103 M 236 87 L 220 103" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" />
+                <text x="228" y="142" fill="#f8fafc" font-weight="700" font-size="15" text-anchor="middle">ETHERNET DISCONNECTED</text>
+                <text x="228" y="160" fill="#94a3b8" class="svg-text-mono" font-size="11" text-anchor="middle">Scroll down to plug in cable...</text>
+              </g>
+
+              <!-- 2-HOLAT: CONNECTING -->
+              <g id="ui-connecting" opacity="0">
+                <text x="228" y="85" fill="#38bdf8" font-weight="700" font-size="14" text-anchor="middle">NEGOTIATING GIGABIT LINK...</text>
+                <rect x="108" y="105" width="240" height="12" rx="6" fill="#1e293b" stroke="#334155" />
+                <rect x="110" y="107" width="0" height="8" rx="4" fill="url(#cableGrad)" id="ui-progress-fill" />
+                <text x="228" y="145" fill="#94a3b8" class="svg-text-mono" font-size="11" text-anchor="middle">DHCP REQUEST: 192.168.1.105</text>
+              </g>
+
+              <!-- 3-HOLAT: INTERNET UP ✓ -->
+              <g id="ui-online" opacity="0">
+                <circle cx="228" cy="85" r="24" fill="rgba(16, 185, 129, 0.15)" stroke="#10b981" stroke-width="2" filter="url(#glow-emerald)" />
+                <path d="M 218 85 L 225 92 L 238 78" fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                
+                <text x="228" y="125" fill="#10b981" font-weight="800" font-size="18" text-anchor="middle" letter-spacing="0.04em">INTERNET UP ✓</text>
+                
+                <g class="svg-text-mono" font-size="10.5" fill="#cbd5e1" text-anchor="middle">
+                  <text x="228" y="150">SPEED: 1000 Mbps • FULL DUPLEX • PING: 0.8ms</text>
+                  <text x="228" y="168" fill="#38bdf8">GATEWAY: 192.168.1.1 [ONLINE &amp; SECURE]</text>
+                </g>
+              </g>
+
+              <!-- Ekranning to'lqin pulsi -->
+              <rect x="0" y="0" width="456" height="215" rx="6" fill="none" stroke="#10b981" stroke-width="3" opacity="0" id="screen-pulse-border" />
+            </g>
+          </g>
+
+          <!-- 2. Noutbuk Pastki Korpusi & LAN Porti -->
+          <g id="laptop-base-unit">
+            <path d="M 320 705 L 880 705 L 860 745 L 340 745 Z" fill="url(#laptopBodyGrad)" stroke="#475569" stroke-width="1.5" />
+            <path d="M 340 745 L 860 745 L 850 752 L 350 752 Z" fill="#0f172a" />
+            <rect x="575" y="745" width="50" height="3" rx="1.5" fill="#64748b" />
+
+            <rect x="400" y="710" width="400" height="22" rx="3" fill="#0f172a" opacity="0.6" />
+            <rect x="540" y="734" width="120" height="8" rx="2" fill="#1e293b" opacity="0.8" />
+
+            <!-- Chap Tomondagi RJ45 LAN Ethernet Porti -->
+            <g id="laptop-lan-port" transform="translate(330, 716)">
+              <rect x="0" y="0" width="28" height="18" rx="3" fill="#020617" stroke="#475569" stroke-width="1.5" />
+              <line x1="12" y1="3" x2="12" y2="15" stroke="#eab308" stroke-width="1.5" opacity="0.8" />
+              <line x1="16" y1="3" x2="16" y2="15" stroke="#eab308" stroke-width="1.5" opacity="0.8" />
+              <line x1="20" y1="3" x2="20" y2="15" stroke="#eab308" stroke-width="1.5" opacity="0.8" />
+
+              <circle cx="-5" cy="5" r="2" fill="#334155" id="port-led-link" />
+              <circle cx="-5" cy="13" r="2" fill="#334155" id="port-led-act" />
+
+              <!-- Klik zarba to'lqini -->
+              <circle cx="14" cy="9" r="6" fill="none" stroke="#10b981" stroke-width="2.5" opacity="0" id="port-click-ring" />
+            </g>
+          </g>
+
+        </g>
+      </svg>
+
+      <!-- Pastga aylantirish ko'rsatkichi -->
+      <div class="scroll-hint" id="scroll-hint">
+        <div class="mouse-icon"><div class="mouse-wheel"></div></div>
+        <span>Pastga scroll qiling</span>
+      </div>
+
+    </section>
+  </div>
+
+  <!-- =========================================================================
+       3-BOSQICH: INTERNET ULANGANDAN KEYIN OCHILADIGAN KONTENT BO'LIMI
+       ========================================================================= -->
+  <section class="next-content-section" id="content-section">
+    <div class="content-container">
+      <div class="section-badge">
+        <span>● ALOQA O'RNATILDI</span>
+      </div>
+      <h2 class="section-title">Yuqori Tezlikdagi Tarmoq va Server Infratuzilmasi</h2>
+      <p class="section-desc">
+        Kabel muvaffaqiyatli ulandi! Endi barcha lokal xizmatlar, korporativ marshrutizatorlar, ma'lumotlar markazi va monitoring tizimlari to'liq quvvat bilan faoliyat yuritmoqda.
+      </p>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="card-icon">⚡</div>
+          <h3 class="card-title">Gigabit LAN &amp; Routing</h3>
+          <p class="card-text">Korxona va ofislar uchun 1 Gbps va 10 Gbps SFP+ yuqori o'tkazuvchanlikdagi magistral kabel tarmoqlarini loyihalash hamda VLANlarni sozlash.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="card-icon">🛡️</div>
+          <h3 class="card-title">Xavfsizlik Devorlari (Firewall)</h3>
+          <p class="card-text">pfSense, OPNsense va Cisco ASA asosida tashqi kiberhujumlardan himoyalangan, IPSec va WireGuard VPN shifrlangan tarmoqlar barpo etish.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="card-icon">🖥️</div>
+          <h3 class="card-title">Server &amp; DevOps Boshqaruvi</h3>
+          <p class="card-text">Linux serverlar (Debian/RHEL), Docker konteynerlar va Kubernetes klasterlarini avtomatlashtirish, 99.9% Uptime barqarorligi.</p>
+        </div>
+
+        <div class="service-card">
+          <div class="card-icon">📹</div>
+          <h3 class="card-title">IP Videokuzatuv &amp; Monitoring</h3>
+          <p class="card-text">Zabbix va Prometheus orqali 24/7 tarmoq monitoringi hamda intellektual IP CCTV kameralarini markazlashgan boshqaruvga ulash.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       GSAP 3 VA SCROLLTRIGGER ANIMATSIYA SKRIPTI
+       ========================================================================= -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. GSAP Pluginlarini ro'yxatdan o'tkazish
+      gsap.registerPlugin(ScrollTrigger, MotionPathPlugin);
+
+      // =======================================================================
+      // ELEMENTLARNI TANLASH
+      // =======================================================================
+      const scrollWrapper = document.getElementById('scroll-wrapper');
+      const pinViewport = document.getElementById('pin-viewport');
+      const heroGroup = document.getElementById('hero-image-group');
+      const laptopGroup = document.getElementById('laptop-group');
+      const rj45Connector = document.getElementById('rj45-connector');
+      const connectorClip = document.getElementById('connector-clip');
+      const plugLed = document.getElementById('plug-led');
+      const portClickRing = document.getElementById('port-click-ring');
+      const portLedLink = document.getElementById('port-led-link');
+      const portLedAct = document.getElementById('port-led-act');
+      const headerStatusDot = document.getElementById('header-status-dot');
+      const headerStatusText = document.getElementById('header-status-text');
+      const scrollHint = document.getElementById('scroll-hint');
+
+      // Asosiy kabel yo'li
+      const cablePath = document.getElementById('cable-path');
+      const cableBody = document.getElementById('cable-render-body');
+      const cableHighlight = document.getElementById('cable-render-highlight');
+      const cableShadow = document.getElementById('cable-render-shadow');
+
+      // Ekran interfeysi elementlari
+      const uiOffline = document.getElementById('ui-offline');
+      const uiConnecting = document.getElementById('ui-connecting');
+      const uiProgressFill = document.getElementById('ui-progress-fill');
+      const uiOnline = document.getElementById('ui-online');
+      const screenPulseBorder = document.getElementById('screen-pulse-border');
+      const screenTitleDot = document.getElementById('screen-title-dot');
+
+      // Ma'lumot impulslari
+      const pulse1 = document.getElementById('pulse-1');
+      const pulse2 = document.getElementById('pulse-2');
+      const pulse3 = document.getElementById('pulse-3');
+
+      // =======================================================================
+      // UZLUKSIZ KABEL MATEMATIKASI (SEAMLESS CONTINUOUS CABLE)
+      // =======================================================================
+      const totalPathLength = cablePath.getTotalLength(); // ~2343 px
+      // Spiral o'ram uzunligi (rasm atrofidagi qism): taxminan 75.7%
+      const coilFraction = 1773.7 / 2343.2; // ~0.757
+      const coilLength = totalPathLength * coilFraction;
+      const uncoilDistance = totalPathLength - coilLength; // Noutbukka yetish masofasi
+
+      // Boshlang'ich holat:
+      // Kabel faqat spiral qismida ko'rinadi (uzunligi: coilLength)
+      gsap.set([cableBody, cableHighlight, cableShadow], {
+        strokeDasharray: `${coilLength} ${totalPathLength * 3}`,
+        strokeDashoffset: 0
+      });
+
+      // Konnektor boshida spiral oxirida (405, 260) turadi
+      const startPt = cablePath.getPointAtLength(coilLength);
+      gsap.set(rj45Connector, {
+        x: startPt.x,
+        y: startPt.y,
+        rotation: 90,
+        transformOrigin: "center center"
+      });
+
+      // Noutbuk boshida biroz pastda va yarim shaffof
+      gsap.set(laptopGroup, {
+        y: 60,
+        opacity: 0.35,
+        scale: 0.96
+      });
+
+      // =======================================================================
+      // 1-BOSQICH: YENGIL "NAFAS OLISH" (IDLE) ANIMATSIYASI (SCROLLSIZ)
+      // =======================================================================
+      // Konnektor uchidagi kichik yashil LED miltillashi
+      gsap.to(plugLed, {
+        opacity: 0.25,
+        scale: 0.8,
+        transformOrigin: "center center",
+        repeat: -1,
+        yoyo: true,
+        duration: 0.85,
+        ease: "power1.inOut"
+      });
+
+      // Kabel va rasmning mayin suzib turishi
+      gsap.to("#cable-breathing-group, #hero-image-group", {
+        y: "-=6",
+        duration: 2.8,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut"
+      });
+
+      // =======================================================================
+      // PREFERS-REDUCED-MOTION TEKSHIRUVI
+      // =======================================================================
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        gsap.set([cableBody, cableHighlight, cableShadow], { strokeDashoffset: -uncoilDistance });
+        gsap.set(rj45Connector, { x: 356, y: 730, rotation: 0 });
+        gsap.set(laptopGroup, { y: 0, opacity: 1, scale: 1 });
+        gsap.set(uiOffline, { opacity: 0 });
+        gsap.set(uiOnline, { opacity: 1 });
+        gsap.set(portLedLink, { fill: "#10b981" });
+        gsap.set(headerStatusDot, { background: "#10b981" });
+        headerStatusText.textContent = "ONLINE (1 Gbps)";
+        scrollHint.style.display = "none";
+        return;
+      }
+
+      // =======================================================================
+      // 2-BOSQICH: ASOSIY SCROLL-DRIVEN GSAP TIMELINE (SCRUB: 1, PIN: TRUE)
+      // =======================================================================
+      const mainTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: scrollWrapper,
+          start: "top top",
+          end: "+=3000",        // ~300vh scroll masofasi
+          scrub: 1,             // 1 soniya inersiyali silliq harakat
+          pin: pinViewport,     // 100vh sahnani qotirib qo'yish
+          anticipatePin: 1,
+          onUpdate: (self) => {
+            if (self.progress > 0.03) {
+              scrollHint.style.opacity = '0';
+            } else {
+              scrollHint.style.opacity = '1';
+            }
+          }
+        }
+      });
+
+      // -----------------------------------------------------------------------
+      // 0% — 40%: KABEL RASM ATROFIDAN YECHILADI VA RASM YUQORIGA SILJIYDI
+      // -----------------------------------------------------------------------
+      mainTl.to(heroGroup, {
+        scale: 0.88,
+        y: -45,
+        duration: 40,
+        ease: "power1.out"
+      }, 0);
+
+      // Kabel oldinga siljiydi: spiral rasm atrofidan yechilib, pastga cho'ziladi
+      // strokeDashoffset 0 dan -uncoilDistance gacha harakat qiladi
+      mainTl.to([cableBody, cableHighlight, cableShadow], {
+        strokeDashoffset: -uncoilDistance * 0.5,
+        duration: 40,
+        ease: "power1.inOut"
+      }, 0);
+
+      // Konnektor kabel uchi bilan birga spiral chiqishidan pastga siljiydi
+      mainTl.to(rj45Connector, {
+        motionPath: {
+          path: cablePath,
+          align: cablePath,
+          alignOrigin: [0.5, 0.5],
+          autoRotate: true,
+          start: coilFraction,
+          end: coilFraction + (1 - coilFraction) * 0.5
+        },
+        duration: 40,
+        ease: "power1.inOut"
+      }, 0);
+
+      // -----------------------------------------------------------------------
+      // 40% — 70%: KABEL NOUTBUKKA YAQINLASHADI, NOUTBUK FADE-IN BO'LADI
+      // -----------------------------------------------------------------------
+      mainTl.to(laptopGroup, {
+        y: 0,
+        opacity: 1,
+        scale: 1,
+        duration: 30,
+        ease: "power2.out"
+      }, 40);
+
+      // Kabel noutbuk portiga to'liq yetib boradi
+      mainTl.to([cableBody, cableHighlight, cableShadow], {
+        strokeDashoffset: -uncoilDistance,
+        duration: 30,
+        ease: "power2.inOut"
+      }, 40);
+
+      // Konnektor LAN port ostonasigacha keladi
+      mainTl.to(rj45Connector, {
+        motionPath: {
+          path: cablePath,
+          align: cablePath,
+          alignOrigin: [0.5, 0.5],
+          autoRotate: true,
+          start: coilFraction + (1 - coilFraction) * 0.5,
+          end: 0.98
+        },
+        duration: 30,
+        ease: "power2.inOut"
+      }, 40);
+
+      // -----------------------------------------------------------------------
+      // 70% — 80%: KONNEKTOR PORTGA "KLIK" BILAN KIRADI (BOUNCE + SHOCKWAVE)
+      // -----------------------------------------------------------------------
+      // Konnektor to'g'ri burchak ostida port ichiga kiradi (X: 356, Y: 730, Rotation: 0)
+      mainTl.to(rj45Connector, {
+        x: 356,
+        y: 730,
+        rotation: 0,
+        duration: 6,
+        ease: "power3.in"
+      }, 70);
+
+      // Kichik vizual zarba / bounce effekti (orqaga ozgina sakrab qotadi)
+      mainTl.to(rj45Connector, {
+        x: 358,
+        duration: 1.5,
+        yoyo: true,
+        repeat: 1,
+        ease: "power1.inOut"
+      }, 76);
+
+      // Qisqichning port ichiga qisishi (Snap latch)
+      mainTl.to(connectorClip, {
+        scaleY: 0.7,
+        transformOrigin: "bottom left",
+        duration: 2,
+        yoyo: true,
+        repeat: 1
+      }, 75);
+
+      // Portdan tarqaluvchi vizual zarba to'lqini (Click Shockwave Ring)
+      mainTl.fromTo(portClickRing, 
+        { r: 4, opacity: 1, strokeWidth: 3 },
+        { r: 35, opacity: 0, strokeWidth: 0.5, duration: 4, ease: "power2.out" },
+        76
+      );
+
+      // Port yashil Link LED chirog'i yonishi
+      mainTl.to(portLedLink, {
+        fill: "#10b981",
+        filter: "url(#glow-emerald)",
+        duration: 2
+      }, 76);
+
+      // Port sariq Activity LED chirog'i yonishi
+      mainTl.to(portLedAct, {
+        fill: "#f59e0b",
+        duration: 2
+      }, 78);
+
+      // -----------------------------------------------------------------------
+      // 80% — 100%: NOUTBUKDA "INTERNET UP" + MA'LUMOT PAKETLARI TO'LQINI
+      // -----------------------------------------------------------------------
+      mainTl.to(uiOffline, { opacity: 0, duration: 2 }, 80);
+      mainTl.to(uiConnecting, { opacity: 1, duration: 2 }, 81);
+
+      // Progress bar to'lishi
+      mainTl.to(uiProgressFill, {
+        attr: { width: 236 },
+        duration: 7,
+        ease: "power1.inOut"
+      }, 82);
+
+      // Yashil "Internet UP ✓" paydo bo'lishi
+      mainTl.to(uiConnecting, { opacity: 0, duration: 2 }, 89);
+      mainTl.to(uiOnline, { opacity: 1, duration: 3, ease: "back.out(1.4)" }, 90);
+
+      // Sarlavhadagi status va veb-kamera yashilga o'tadi
+      mainTl.to(screenTitleDot, { fill: "#10b981", duration: 2 }, 90);
+      mainTl.call(() => {
+        headerStatusDot.classList.add('connected');
+        headerStatusText.textContent = "ONLINE (1000 Mbps)";
+      }, null, 90);
+
+      // Ekranning neon to'lqin pulsi
+      mainTl.fromTo(screenPulseBorder,
+        { opacity: 1, strokeWidth: 4 },
+        { opacity: 0, strokeWidth: 1, duration: 8, ease: "power2.out" },
+        90
+      );
+
+      // Kabel bo'ylab neon ma'lumot impulslari (Data Pulses) oqishi
+      mainTl.set(pulse1, { opacity: 1 }, 88);
+      mainTl.to(pulse1, {
+        motionPath: {
+          path: cablePath,
+          align: cablePath,
+          alignOrigin: [0.5, 0.5],
+          start: coilFraction * 0.5,
+          end: 1
+        },
+        duration: 10,
+        ease: "none"
+      }, 88);
+
+      mainTl.set(pulse2, { opacity: 1 }, 90);
+      mainTl.to(pulse2, {
+        motionPath: {
+          path: cablePath,
+          align: cablePath,
+          alignOrigin: [0.5, 0.5],
+          start: coilFraction * 0.7,
+          end: 1
+        },
+        duration: 9,
+        ease: "none"
+      }, 90);
+
+      mainTl.set(pulse3, { opacity: 1 }, 92);
+      mainTl.to(pulse3, {
+        motionPath: {
+          path: cablePath,
+          align: cablePath,
+          alignOrigin: [0.5, 0.5],
+          start: coilFraction * 0.8,
+          end: 1
+        },
+        duration: 8,
+        ease: "none"
+      }, 92);
+
+      // =======================================================================
+      // 3-BOSQICH: KEYINGI KONTENT BO'LIMI REVEAL ANIMATSIYASI
+      // =======================================================================
+      gsap.from("#content-section", {
+        scrollTrigger: {
+          trigger: "#content-section",
+          start: "top 90%",
+          end: "top 40%",
+          scrub: 1
+        },
+        y: 80,
+        opacity: 0.2,
+        ease: "power2.out"
+      });
+
+      gsap.from(".service-card", {
+        scrollTrigger: {
+          trigger: ".services-grid",
+          start: "top 85%"
+        },
+        y: 50,
+        opacity: 0,
+        stagger: 0.15,
+        duration: 0.8,
+        ease: "power2.out"
+      });
+
+    });
+  </script>
+</body>
+</html>

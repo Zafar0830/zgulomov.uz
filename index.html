@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO & Social Meta Tags -->
+  <title>Zafar G'ulomov | DevOps Engineer & Network Administrator</title>
+  <meta name="description"
+    content="Zafar G'ulomov — Bank-moliya akademiyasi Tarmoq administratori, DevOps & Infratuzilma muhandisi. Linux, Docker, Kubernetes, Ansible, GitLab CI/CD, Prometheus, Grafana va Axborot xavfsizligi.">
+  <meta name="keywords"
+    content="Zafar G'ulomov, DevOps, Network Administrator, Tarmoq administratori, Kubernetes, Docker, Ansible, CI/CD, Bank-moliya akademiyasi, O'zMU, Axborot xavfsizligi, Linux, Prometheus, Grafana, Yashnobod, Yakkabog">
+  <meta name="author" content="Zafar G'ulomov">
+
+  <!-- Open Graph / Telegram / Social Previews -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Zafar G'ulomov — DevOps Engineer & Network Administrator">
+  <meta property="og:description"
+    content="Bank-moliya akademiyasi Tarmoq administratori | Linux, Kubernetes, Docker, CI/CD, Ansible va Tarmoq xavfsizligi.">
+  <meta property="og:image" content="./imgs/zafar-hero.jpg">
+
+  <!-- Favicon -->
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome 6.6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+  <!-- Stylesheet with Cache Busting -->
+  <link rel="stylesheet" href="./style.css?v=20261112_15">
+
+  <!-- Always Start at Top Hero Section on Reload -->
+  <script>
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    window.scrollTo(0, 0);
+  </script>
+</head>
+
+<body>
+
+  <!-- Ambient Light Orbs (Isolated Wrapper to prevent overflow) -->
+  <div class="bg-glow-wrapper">
+    <div class="bg-glow-orb bg-glow-1"></div>
+    <div class="bg-glow-orb bg-glow-2"></div>
+    <div class="bg-glow-orb bg-glow-3"></div>
+  </div>
+
+  <!-- Interactive Network Topology Canvas Background (Network Admin Visual) -->
+  <canvas id="network-topology-canvas" class="network-topology-canvas" aria-hidden="true"></canvas>
+
+  <!-- Cyber Grid / Datacenter Matrix Overlay -->
+  <div class="network-grid-overlay" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       STICKY NAVBAR
+       ======================================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <!-- Logo -->
+      <a href="#home" class="nav-logo">
+        <div class="logo-badge"><i class="fa-solid fa-network-wired" style="font-size: 1.15rem;"></i></div>
+        <span>Zafar<span class="primary-gradient-text">.DevOps</span></span>
+      </a>
+
+      <!-- Navigation Links -->
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#home" class="nav-link active" data-i18n="nav_home">Bosh sahifa</a></li>
+        <li><a href="#about" class="nav-link" data-i18n="nav_about">Men haqimda</a></li>
+        <li><a href="#skills" class="nav-link" data-i18n="nav_skills">Texnologiyalar</a></li>
+        <li><a href="#services" class="nav-link" data-i18n="nav_services">Xizmatlar</a></li>
+        <li><a href="#experience" class="nav-link" data-i18n="nav_experience">Ta'lim & Tajriba</a></li>
+        <li><a href="#netlab" class="nav-link" data-i18n="nav_netlab">NetLab</a></li>
+        <li><a href="/darsliklar/" class="nav-link" data-i18n="nav_tutorials" style="color: var(--primary, #6366f1); font-weight: 600;"><i class="fa-solid fa-book-open"></i> Darsliklar</a></li>
+        <li><a href="#contact" class="nav-link" data-i18n="nav_contact">Bog'lanish</a></li>
+      </ul>
+
+      <!-- Nav Actions (Lang, Theme, CTA, Hamburger) -->
+      <div class="nav-actions">
+        <!-- Language Switcher Dropdown -->
+        <div class="lang-dropdown" id="lang-dropdown">
+          <button class="icon-btn lang-btn" id="lang-toggle-btn" type="button" aria-haspopup="true"
+            aria-expanded="false" title="Tilni tanlash / Выбрать язык / Language">
+            <i class="fa-solid fa-globe"></i>
+            <span id="current-lang-text">UZ</span>
+            <i class="fa-solid fa-chevron-down lang-chevron"></i>
+          </button>
+          <div class="lang-menu" id="lang-menu">
+            <button type="button" class="lang-item active" data-lang="uz">
+              <span class="lang-flag">🇺🇿</span>
+              <span class="lang-title">O'zbekcha</span>
+              <span class="lang-badge">UZ</span>
+            </button>
+            <button type="button" class="lang-item" data-lang="cr">
+              <span class="lang-flag">🇺🇿</span>
+              <span class="lang-title">Ўзбекча</span>
+              <span class="lang-badge">КР</span>
+            </button>
+            <button type="button" class="lang-item" data-lang="ru">
+              <span class="lang-flag">🇷🇺</span>
+              <span class="lang-title">Русский</span>
+              <span class="lang-badge">RU</span>
+            </button>
+            <button type="button" class="lang-item" data-lang="en">
+              <span class="lang-flag">🇬🇧</span>
+              <span class="lang-title">English</span>
+              <span class="lang-badge">EN</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- CTA Button -->
+        <a href="#contact" class="btn btn-primary btn-sm nav-cta-btn" data-i18n="nav_cta">Aloqaga chiqish</a>
+
+        <!-- Mobile Toggler -->
+        <button class="nav-toggler" id="nav-toggler" aria-label="Menyuni ochish">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+
+  <main>
+    <!-- ======================================================================
+         1. HERO SECTION
+         ====================================================================== -->
+    <section class="hero section" id="home">
+      <div class="container">
+        <div class="hero-grid">
+          <!-- Text Content -->
+          <div class="hero-content">
+            <!-- Greeting & Name -->
+            <h1 class="hero-title">
+              <span data-i18n="hero_greeting">Salom, mening ismim</span><br>
+              <span class="gradient-text" data-i18n="hero_name">Zafar G'ulomov</span>
+            </h1>
+
+            <!-- Dynamic Typed Subtitle -->
+            <div class="hero-subtitle">
+              <span data-i18n="hero_prefix">Men — </span>
+              <span class="typed-text" id="typed-text">DevOps Engineer</span>
+            </div>
+
+            <!-- Description -->
+            <p class="hero-description" data-i18n="hero_desc">
+              Mirzo Ulug'bek nomidagi O'zbekiston Milliy Universiteti Axborot xavfsizligi yo'nalishi bitiruvchisiman.
+              Hozirda Bank-moliya akademiyasida Tarmoq administratori bo'lib faoliyat yuritaman. Infratuzilmani
+              avtomatlashtirish (IaC), CI/CD, konteynerlash (Docker, Kubernetes), monitoring va tarmoq xavfsizligi
+              bo'yicha mutaxassisman.
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="hero-cta">
+              <a href="#skills" class="btn btn-primary">
+                <i class="fa-solid fa-server"></i>
+                <span data-i18n="hero_btn_skills">Texnologik Stek</span>
+              </a>
+              <button class="btn btn-outline open-cv-modal-btn">
+                <i class="fa-solid fa-file-invoice"></i>
+                <span data-i18n="hero_btn_cv">Rezyume / CV</span>
+              </button>
+            </div>
+
+            <!-- Social Links -->
+            <div class="hero-socials">
+              <span data-i18n="hero_follow">Ijtimoiy tarmoqlar:</span>
+              <div class="social-links">
+                <a href="https://t.me/zafar0830" target="_blank" rel="noopener noreferrer" class="social-link"
+                  title="Telegram">
+                  <i class="fa-brands fa-telegram"></i>
+                </a>
+                <a href="https://www.instagram.com/zafar_0830/" target="_blank" rel="noopener noreferrer"
+                  class="social-link" title="Instagram">
+                  <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="https://github.com/zgulomov763" target="_blank" rel="noopener noreferrer" class="social-link"
+                  title="GitHub">
+                  <i class="fa-brands fa-github"></i>
+                </a>
+                <a href="mailto:zgulomov763@gmail.com" class="social-link" title="Email">
+                  <i class="fa-solid fa-envelope"></i>
+                </a>
+                <a href="tel:+998942990830" class="social-link" title="Telefon">
+                  <i class="fa-solid fa-phone"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Image & Interactive Floating Tech Orbs -->
+          <div class="hero-image-wrapper">
+            <!-- Top / Upper Tech Orbs -->
+            <div class="tech-orbs-group orbs-top">
+              <div class="tech-orb orb-cisco" title="Cisco Catalyst, Routing & Switching">
+                <i class="fa-solid fa-network-wired" style="color: #0ea5e9;"></i>
+                <span>Cisco</span>
+              </div>
+              <div class="tech-orb orb-mikrotik" title="MikroTik RouterOS & Bandwidth Management">
+                <i class="fa-solid fa-server" style="color: #ff5722;"></i>
+                <span>MikroTik</span>
+              </div>
+              <div class="tech-orb orb-linux" title="Linux OS (RHEL/Debian/Ubuntu Server)">
+                <i class="fa-brands fa-linux" style="color: #fcc624;"></i>
+                <span>Linux OS</span>
+              </div>
+              <div class="tech-orb orb-docker" title="Docker & Konteynerlash">
+                <i class="fa-brands fa-docker" style="color: #2496ed;"></i>
+                <span>Docker</span>
+              </div>
+            </div>
+
+            <!-- Avatar Centerpiece -->
+            <div class="avatar-frame">
+              <div class="avatar-inner">
+                <img src="./imgs/zafar-hero.jpg?v=20261112_14" alt="Zafar G'ulomov" class="avatar-img">
+              </div>
+              <div class="avatar-pulse-ring"></div>
+            </div>
+
+            <!-- Bottom / Lower Tech Orbs -->
+            <div class="tech-orbs-group orbs-bottom">
+              <div class="tech-orb orb-security" title="Xavfsizlik devorlari (pfSense, OPNsense, iptables)">
+                <i class="fa-solid fa-shield-halved" style="color: #ef4444;"></i>
+                <span>pfSense / FW</span>
+              </div>
+              <div class="tech-orb orb-k8s" title="Kubernetes (K8S) & CI/CD">
+                <i class="fa-solid fa-dharmachakra" style="color: #326ce5;"></i>
+                <span>Kubernetes</span>
+              </div>
+              <div class="tech-orb orb-monitoring" title="Grafana & Prometheus Dashboard Monitoring">
+                <i class="fa-solid fa-chart-line" style="color: #f46800;"></i>
+                <span>Grafana</span>
+              </div>
+              <div class="tech-orb orb-cctv" title="IP Videokuzatuv & NVR Xavfsizlik">
+                <i class="fa-solid fa-video" style="color: #10b981;"></i>
+                <span>Videokuzatuv</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ======================================================================
+         2. STATS STRIP
+         ====================================================================== -->
+    <section class="stats-strip">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item glass-card reveal delay-1">
+            <span class="stat-number" data-target="4" data-suffix="+" data-i18n="stat_years_num">4+</span>
+            <span class="stat-label" data-i18n="stat_years_lbl">Yillik IT & Infratuzilma tajribasi</span>
+          </div>
+
+          <div class="stat-item glass-card reveal delay-2">
+            <span class="stat-number" data-target="99.9" data-suffix="%" data-decimals="1"
+              data-i18n="stat_projects_num">99.9%</span>
+            <span class="stat-label" data-i18n="stat_projects_lbl">Tizimlar barqarorligi (Uptime)</span>
+          </div>
+
+          <div class="stat-item glass-card reveal delay-3">
+            <span class="stat-number" data-target="25" data-suffix="+" data-i18n="stat_tech_num">25+</span>
+            <span class="stat-label" data-i18n="stat_tech_lbl">DevOps & Server texnologiyalari</span>
+          </div>
+
+          <div class="stat-item glass-card reveal delay-4">
+            <span class="stat-number" data-target="100" data-suffix="%" data-i18n="stat_code_num">100%</span>
+            <span class="stat-label" data-i18n="stat_code_lbl">Axborot xavfsizligi standarti</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ======================================================================
+         3. ABOUT ME SECTION (BENTO GRID)
+         ====================================================================== -->
+    <section class="section" id="about">
+      <div class="container">
+        <!-- Section Header -->
+        <div class="section-header reveal">
+          <h2 class="section-title" data-i18n="about_title">Xavfsiz, barqaror va avtomatlashtirilgan infratuzilma barpo
+            etaman</h2>
+          <p class="section-subtitle" data-i18n="about_subtitle">Axborot xavfsizligi poydevori, tarmoq administratsiyasi
+            va DevOps amaliyotlari uyg'unligi.</p>
+        </div>
+
+        <div class="about-grid">
+          <!-- Main Story Card -->
+          <div class="about-card glass-card reveal-left delay-1">
+            <p class="about-bio-text" data-i18n="about_p1">
+              Men <strong>Zafar G'ulomov</strong> — 2001-yil 30-avgustda Qashqadaryo viloyati Yakkabog' tumanida
+              tug'ilganman. 2007 — 2016-yillarda Yakkabog' tumanidagi 50-sonli umumta'lim maktabida, 2016 —
+              2019-yillarda Yakkabog' tumanidagi kasb-hunar kollejining Avtotransport yo'nalishida tahsil olganman. 2020
+              — 2024-yillarda <strong>Mirzo Ulug'bek nomidagi O'zbekiston Milliy universitetining</strong> Axborot
+              xavfsizligi yo'nalishini muvaffaqiyatli tamomlaganman.
+            </p>
+            <p class="about-bio-text" data-i18n="about_p2">
+              2024-yildan buyon nufuzli <strong>Bank-moliya akademiyasida Tarmoq administratori</strong> lavozimida
+              faoliyat yuritib kelmoqdaman. Hozirda Toshkent shahri <strong>Yashnobod tumanida</strong> istiqomat
+              qilaman. Asosiy ixtisosligim — korporativ tarmoqlar administratsiyasi, xavfsizlik devorlari, Linux
+              serverlar, Ansible orqali avtomatlashtirish, Docker va Kubernetes klasterlari, GitLab CI/CD, ArgoCD va
+              24/7 monitoring (Prometheus, Grafana, Loki) tizimlarini qurishdan iborat.
+            </p>
+
+            <!-- Key Feature Badges -->
+            <div class="about-features">
+              <div class="feature-pill">
+                <i class="fa-solid fa-bolt"></i>
+                <span data-i18n="feat_performance">Yuqori unumdorlik & High Availability (HA)</span>
+              </div>
+              <div class="feature-pill">
+                <i class="fa-solid fa-cubes"></i>
+                <span data-i18n="feat_responsive">Konteynerlash & Kubernetes klasterlari</span>
+              </div>
+              <div class="feature-pill">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span data-i18n="feat_security">Axborot xavfsizligi & Tarmoq himoyasi</span>
+              </div>
+              <div class="feature-pill">
+                <i class="fa-solid fa-code"></i>
+                <span data-i18n="feat_clean_code">Infratuzilma kod sifatida (Ansible & IaC)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Personal Info Side Card -->
+          <div class="about-side reveal-right delay-2">
+            <div class="glass-card" style="padding: 2rem;">
+              <div class="info-list">
+                <div class="info-row">
+                  <span class="info-label"><i class="fa-solid fa-calendar-days"></i> <span
+                      data-i18n="info_birthday_lbl">Tug'ilgan sana</span></span>
+                  <span class="info-value" data-i18n="info_birthday_val">30-avgust, 2001-yil</span>
+                </div>
+
+                <div class="info-row">
+                  <span class="info-label"><i class="fa-solid fa-location-arrow"></i> <span
+                      data-i18n="info_birthplace_lbl">Tug'ilgan joyi</span></span>
+                  <span class="info-value" data-i18n="info_birthplace_val">Qashqadaryo viloyati, Yakkabog' tumani</span>
+                </div>
+
+                <div class="info-row">
+                  <span class="info-label"><i class="fa-solid fa-building-columns"></i> <span
+                      data-i18n="info_workplace_lbl">Ish joyi</span></span>
+                  <span class="info-value" style="color: var(--primary-light);"
+                    data-i18n="info_workplace_val">Bank-moliya akademiyasi (Tarmoq admin)</span>
+                </div>
+
+                <div class="info-row">
+                  <span class="info-label"><i class="fa-solid fa-graduation-cap"></i> <span
+                      data-i18n="info_degree_lbl">Oliy ta'lim</span></span>
+                  <span class="info-value" data-i18n="info_degree_val">O'zMU (Axborot xavfsizligi, 2020-2024)</span>
+                </div>
+
+                <div class="info-row">
+                  <span class="info-label"><i class="fa-solid fa-location-dot"></i> <span
+                      data-i18n="info_location_lbl">Hozirgi yashash joyi</span></span>
+                  <span class="info-value" data-i18n="info_location_val">Toshkent shahri, Yashnobod tumani</span>
+                </div>
+
+                <div class="info-row">
+                  <span class="info-label"><i class="fa-solid fa-briefcase"></i> <span
+                      data-i18n="info_freelance_lbl">Bandlik holati</span></span>
+                  <span class="info-value" style="color: var(--emerald);" data-i18n="info_freelance_val">DevOps &
+                    Infratuzilma loyihalariga ochiq</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ======================================================================
+         4. SKILLS & TECHNOLOGIES (DEVOPS, LINUX & INFRASTRUCTURE STACK)
+         ====================================================================== -->
+    <section class="section" id="skills">
+      <div class="container">
+        <!-- Section Header -->
+        <div class="section-header reveal">
+          <h2 class="section-title" data-i18n="skills_title">DevOps, Tarmoq va Tizim Boshqaruvi</h2>
+          <p class="section-subtitle" data-i18n="skills_subtitle">Infratuzilmani loyihalash, avtomatlashtirish va
+            himoyalashda qo'llaydigan asosiy vositalarim</p>
+        </div>
+
+        <div class="skills-container">
+
+          <!-- Category 1: Corporate Networking, Routing & Switching -->
+          <div class="skill-category-block reveal delay-1">
+            <h3 class="skill-category-title">
+              <i class="fa-solid fa-network-wired" style="color: #06b6d4;"></i>
+              <span data-i18n="skills_cat_network">Korporativ Tarmoq & Uskunalar (Network Administration)</span>
+            </h3>
+            <div class="skills-grid">
+              <div class="skill-box">
+                <i class="fa-solid fa-network-wired skill-icon" style="color: #0ea5e9;"></i>
+                <span class="skill-name">Cisco Catalyst & Routing</span>
+                <span class="skill-level">Expert</span>
+              </div>
+              <div class="skill-box">
+                <i class="fa-solid fa-server skill-icon" style="color: #ff5722;"></i>
+                <span class="skill-name">MikroTik RouterOS</span>
+                <span class="skill-level">Expert</span>
+              </div>
+              <div class="skill-box">
+                <i class="fa-solid fa-sitemap skill-icon" style="color: #10b981;"></i>
+                <span class="skill-name">VLAN (802.1Q) & Trunking</span>
+                <span class="skill-level">Expert</span>
+              </div>
+              <div class="skill-box">
+                <i class="fa-solid fa-route skill-icon" style="color: #f59e0b;"></i>
+                <span class="skill-name">OSPF & BGP Routing</span>
+                <span class="skill-level">Advanced</span>
+              </div>
+              <div class="skill-box">
+                <i class="fa-solid fa-shield-halved skill-icon" style="color: #ef4444;"></i>
+                <span class="skill-name">pfSense & OPNsense FW</span>
+                <span class="skill-level">Expert</span>
+              </div>
+              <div class="skill-box">
+                <i class="fa-solid fa-lock skill-icon" style="color: #8b5cf6;"></i>
+                <span class="skill-name">WireGuard & IPSec VPN</span>
+                <span class="skill-level">Expert</span>
+              </div>
+              <div class="skill-box">
+                <i class="fa-solid fa-globe skill-icon" style="color: #3b82f6;"></i>
+                <span class="skill-name">Bind9 DNS & DHCP</span>
+                <span class="skill-level">Advanced</span>
+              </div>
+              <div class="skill-box">
+                <i class="fa-solid fa-video skill-icon" style="color: #06b6d4;"></i>
+                <span class="skill-name">IP CCTV & NVR Tizimlari</span>
+                <span class="skill-level">Expert</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 2: Linux & Scripting -->
+          <div class="skill-category-block reveal delay-2">
+            <h3 class="skill-category-title">
+              <i class="fa-brands fa-linux" style="color: #fcc624;"></i>
+              <span data-i18n="skills_cat_linux">Linux & Skript yaratish (Scripting)</span>
+            </h3>
+            <div class="skills-grid">
+              <div class="skill-box">
+                <i class="fa-solid fa-terminal skill-icon" style="color: #4ade80;"></i>
+                <span class="skill-name">Bash Scripting</span>
+                <span class="skill-level">Advanced</span>
+              </div>
+              <div class="skill-box">
+                <i class="fa-brands fa-python skill-icon" style="color: #3776ab;"></i>
+                <span class="skill-name">Python Scripting</span>
+                <span class="skill-level">Advanced</span>
+              </div>
+              <div class="skill-box">
+                <i class="fa-brands fa-linux skill-icon" style="color: #fcc624;"></i>
+                <span class="skill-name">Linux OS (RHEL/Debian)</span>
+                <span class="skill-level">Expert</span>
+              </div>
+              <div class="skill-box">
+                <i class="fa-solid fa-hard-drive skill-icon" style="color: #a855f7;"></i>
+                <span class="skill-name">RAID & LVM</span>
+                <span class="skill-level">Advanced</span>
+              </div>
+              <div class="skill-box">
+                <i class="fa-solid fa-folder-tree skill-icon" style="color: #06b6d4;"></i>
+                <span class="skill-name">NFS & Storage</span>
+                <span class="skill-level">Advanced</span>
+              </div>
+              <div class="skill-box">
+                <i class="fa-solid fa-clock-rotate-left skill-icon" style="color: #eab308;"></i>
+                <span class="skill-name">Cron & Backups</span>
+                <span class="skill-level">Expert</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 3: Containers & Orchestration -->
+          <div class="skill-category-block reveal delay-3">
+            <h3 class="skill-category-title">
+              <i class="fa-brands fa-docker" style="color: #2496ed;"></i>
+              <span data-i18n="skills_cat_containers">Konteynerlash & Orxestratsiya (Docker & K8s)</span>
+            </h3>
+            <div class="skills-grid">
+              <div class="skill-box">
+                <i class="fa-brands fa-docker skill-icon" style="color: #2496ed;"></i>
+                <span class="skill-name">Docker & Dockerfile</span>
+                <span class="skill-level">Expert</span>
+              </div>
+              <div class="skill-box">
+                <i class="fa-solid fa-layer-group skill-icon" style="color: #38bdf8;"></i>
+                <span class="skill-name">docker-compose</span>
+                <span class="skill-level">Expert</span>
+              </div>
+              <div class="skill-box">
+                <i class="fa-solid fa-cubes skill-icon" style="color: #8b5cf6;"></i>
+                <span class="skill-name">Podman</span>
+                <span class="skill-level">Advanced</span>
+              </div>
+              <div class="skill-box">
+                <i class="fa-solid fa-dharmachakra skill-icon" style="color: #326ce5;"></i>
+                <span class="skill-name">Kubernetes (K8S)</span>
+                <span class="skill-level">Advanced</span>
+              </div>
+              <div class="skill-box">
+                <i class="fa-solid fa-box-open skill-icon" style="color: #0ea5e9;"></i>
+                <span class="skill-name">Helm Charts</span>
+                <span class="skill-level">Intermediate</span>
+              </div>
+              <div class="skill-box">
+                <i class="fa-solid fa-warehouse skill-icon" style="color: #10b981;"></i>
+                <span class="skill-name">Harbor & Registries</span>
+                <span class="skill-level">Advanced</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 4: CI/CD & IaC -->
+          <div class="skill-category-block reveal delay-4">
+            <h3 class="skill-category-title">
+              <i class="fa-solid fa-code-merge" style="color: #fc6d26;"></i>
+              <span data-i18n="skills_cat_cicd">CI/CD & Infratuzilma kod sifatida (IaC)</span>
+            </h3>
+            <div class="skills-grid">
+              <div class="skill-box">
+                <i class="fa-solid fa-server skill-icon" style="color: #ee0000;"></i>
+                <span class="skill-name">Ansible</span>
+                <span class="skill-level">Advanced</span>
+              </div>
+              <div class="skill-box">
+                <i class="fa-brands fa-gitlab skill-icon" style="color: #fc6d26;"></i>
+                <span class="skill-name">GitLab CI/CD</span>
+                <span class="skill-level">Advanced</span>
+              </div>
+              <div class="skill-box">
+                <i class="fa-solid fa-circle-nodes skill-icon" style="color: #ef7b4d;"></i>
+                <span class="skill-name">ArgoCD (GitOps)</span>
+                <span class="skill-level">Intermediate</span>
+              </div>
+              <div class="skill-box">
+                <i class="fa-brands fa-git-alt skill-icon" style="color: #f05032;"></i>
+                <span class="skill-name">Git VCS</span>
+                <span class="skill-level">Expert</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Category 5: Monitoring, Virtualization & High Availability -->
+          <div class="skill-category-block reveal delay-5">
+            <h3 class="skill-category-title">
+              <i class="fa-solid fa-chart-line" style="color: #f46800;"></i>
+              <span data-i18n="skills_cat_monitoring">Monitoring & Virtualizatsiya (Observability & HA)</span>
+            </h3>
+            <div class="skills-grid">
+              <div class="skill-box">
+                <i class="fa-solid fa-chart-area skill-icon" style="color: #d32f2f;"></i>
+                <span class="skill-name">Zabbix Monitoring</span>
+                <span class="skill-level">Expert</span>
+              </div>
+              <div class="skill-box">
+                <i class="fa-solid fa-fire-flame-curved skill-icon" style="color: #e6522c;"></i>
+                <span class="skill-name">Prometheus</span>
+                <span class="skill-level">Advanced</span>
+              </div>
+              <div class="skill-box">
+                <i class="fa-solid fa-chart-pie skill-icon" style="color: #f46800;"></i>
+                <span class="skill-name">Grafana Dashboards</span>
+                <span class="skill-level">Advanced</span>
+              </div>
+              <div class="skill-box">
+                <i class="fa-solid fa-server skill-icon" style="color: #e57000;"></i>
+                <span class="skill-name">Proxmox VE & ESXi</span>
+                <span class="skill-level">Expert</span>
+              </div>
+              <div class="skill-box">
+                <i class="fa-solid fa-arrows-split-up-and-left skill-icon" style="color: #10b981;"></i>
+                <span class="skill-name">HAProxy & Nginx</span>
+                <span class="skill-level">Expert</span>
+              </div>
+              <div class="skill-box">
+                <i class="fa-solid fa-bell skill-icon" style="color: #eab308;"></i>
+                <span class="skill-name">Alertmanager & Logs</span>
+                <span class="skill-level">Advanced</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ======================================================================
+         5. SERVICES SECTION (AREAS OF EXPERTISE)
+         ====================================================================== -->
+    <section class="section" id="services">
+      <div class="container">
+        <!-- Section Header -->
+        <div class="section-header reveal">
+          <h2 class="section-title" data-i18n="services_title">Professional IT, Veb va Infratuzilma Xizmatlari</h2>
+          <p class="section-subtitle" data-i18n="services_subtitle">Veb-saytlarni 0 dan 100% gacha ishga tushirish,
+            server va domen sozlash, hisob-kitob tizimlari va videokuzatuv kameralarini o'rnatish</p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Service 1: Web Development -->
+          <div class="service-card glass-card reveal delay-1">
+            <div class="service-icon-wrapper">
+              <i class="fa-solid fa-laptop-code"></i>
+            </div>
+            <h3 class="service-title" data-i18n="srv_1_title">Veb-saytlar Yaratish (Web Development)</h3>
+            <p class="service-description" data-i18n="srv_1_desc">
+              O'quv markazlari, xususiy klinikalar, do'konlar va har qanday korxonalar uchun zamonaviy dizaynli, mobil
+              moslashuvchan veb-saytlar yaratish.
+            </p>
+            <ul class="service-bullets">
+              <li><i class="fa-solid fa-check"></i> <span data-i18n="srv_1_b1">O'quv markazi, klinika va biznes
+                  saytlari</span></li>
+              <li><i class="fa-solid fa-check"></i> <span data-i18n="srv_1_b2">Smartfon va planshetlarga 100% mos
+                  dizayn</span></li>
+              <li><i class="fa-solid fa-check"></i> <span data-i18n="srv_1_b3">Tezkor yuklanish va qulay boshqaruv
+                  paneli</span></li>
+            </ul>
+          </div>
+
+          <!-- Service 2: Server & Domain 0-100% -->
+          <div class="service-card glass-card reveal delay-2">
+            <div class="service-icon-wrapper">
+              <i class="fa-solid fa-server"></i>
+            </div>
+            <h3 class="service-title" data-i18n="srv_2_title">Server & Domen (0 dan 100% gacha)</h3>
+            <p class="service-description" data-i18n="srv_2_desc">
+              Domen (.uz, .com) sotib olish, eng maqbul server/hosting tanlash, xavfsizlik (SSL) o'rnatish va saytni
+              kalit topshirish tarzida to'liq ishga tushirish.
+            </p>
+            <ul class="service-bullets">
+              <li><i class="fa-solid fa-check"></i> <span data-i18n="srv_2_b1">Domen tanlash, ro'yxatdan o'tkazish &
+                  DNS</span></li>
+              <li><i class="fa-solid fa-check"></i> <span data-i18n="srv_2_b2">Linux VPS / VDS serverlarni noldan
+                  sozlash</span></li>
+              <li><i class="fa-solid fa-check"></i> <span data-i18n="srv_2_b3">Bepul SSL sertifikat va 99.9%
+                  barqarorlik</span></li>
+            </ul>
+          </div>
+
+          <!-- Service 3: CRM & Accounting -->
+          <div class="service-card glass-card reveal delay-3">
+            <div class="service-icon-wrapper">
+              <i class="fa-solid fa-calculator"></i>
+            </div>
+            <h3 class="service-title" data-i18n="srv_3_title">Hisob-kitob & CRM Tizimlari</h3>
+            <p class="service-description" data-i18n="srv_3_desc">
+              Korxona, klinika va o'quv markazlari uchun to'lovlar, mijozlar bazasi, daromad-xarajatlar va qarzlar
+              hisobini avtomatlashtirish tizimlari.
+            </p>
+            <ul class="service-bullets">
+              <li><i class="fa-solid fa-check"></i> <span data-i18n="srv_3_b1">Mijozlar, o'quvchilar va bemorlar
+                  bazasi</span></li>
+              <li><i class="fa-solid fa-check"></i> <span data-i18n="srv_3_b2">Kassa, to'lovlar va moliyaviy
+                  hisobotlar</span></li>
+              <li><i class="fa-solid fa-check"></i> <span data-i18n="srv_3_b3">Telegram bot orqali tezkor hisobot
+                  olish</span></li>
+            </ul>
+          </div>
+
+          <!-- Service 4: Wedding Digital Invitations -->
+          <div class="service-card glass-card reveal delay-4">
+            <div class="service-icon-wrapper">
+              <i class="fa-solid fa-envelope-open-text"></i>
+            </div>
+            <h3 class="service-title" data-i18n="srv_4_title">Elektron Taklifnomalar (To'y & Tantanalar)</h3>
+            <p class="service-description" data-i18n="srv_4_desc">
+              To'y, nishon va tantanali tadbirlar uchun zamonaviy interaktiv taklifnoma saytlari: musiqa, kelin-kuyov
+              fotosuratlari va to'yxona lokatsiyasi.
+            </p>
+            <ul class="service-bullets">
+              <li><i class="fa-solid fa-check"></i> <span data-i18n="srv_4_b1">Zamonaviy animatsiya va musiqa
+                  jo'rligi</span></li>
+              <li><i class="fa-solid fa-check"></i> <span data-i18n="srv_4_b2">To'yxona lokatsiyasi (Google / Yandex
+                  Maps)</span></li>
+              <li><i class="fa-solid fa-check"></i> <span data-i18n="srv_4_b3">Mehmonlar uchun "Tashrifni tasdiqlash"
+                  tizimi</span></li>
+            </ul>
+          </div>
+
+          <!-- Service 5: CCTV Cameras -->
+          <div class="service-card glass-card reveal delay-5">
+            <div class="service-icon-wrapper">
+              <i class="fa-solid fa-video"></i>
+            </div>
+            <h3 class="service-title" data-i18n="srv_5_title">Videokuzatuv Kameralari (CCTV)</h3>
+            <p class="service-description" data-i18n="srv_5_desc">
+              Xonadon, do'kon, ofis, klinika va o'quv markazlariga sifatli IP va HD videokuzatuv kameralarini
+              professional o'rnatish va sozlash.
+            </p>
+            <ul class="service-bullets">
+              <li><i class="fa-solid fa-check"></i> <span data-i18n="srv_5_b1">IP va HD kameralarni sifatli montaj
+                  qilish</span></li>
+              <li><i class="fa-solid fa-check"></i> <span data-i18n="srv_5_b2">Telefonda 24/7 onlayn jonli kuzatuv
+                  o'rnatish</span></li>
+              <li><i class="fa-solid fa-check"></i> <span data-i18n="srv_5_b3">Ovoz yozish, tungi ko'rish va arxiv
+                  saqlash</span></li>
+            </ul>
+          </div>
+
+          <!-- Service 6: LAN & Wi-Fi -->
+          <div class="service-card glass-card reveal delay-6">
+            <div class="service-icon-wrapper">
+              <i class="fa-solid fa-network-wired"></i>
+            </div>
+            <h3 class="service-title" data-i18n="srv_6_title">Lokal Tarmoq (LAN) & Wi-Fi Sozlash</h3>
+            <p class="service-description" data-i18n="srv_6_desc">
+              Ofis va korxonalarda tezkor kabel tarmog'i montaji, butun hudud bo'ylab kuchli va barqaror Wi-Fi qamrovi
+              yaratish hamda tizim xavfsizligi.
+            </p>
+            <ul class="service-bullets">
+              <li><i class="fa-solid fa-check"></i> <span data-i18n="srv_6_b1">Korxona va ofislar uchun LAN kabel
+                  tortish</span></li>
+              <li><i class="fa-solid fa-check"></i> <span data-i18n="srv_6_b2">Keng qamrovli uzluksiz Wi-Fi
+                  zonalari</span></li>
+              <li><i class="fa-solid fa-check"></i> <span data-i18n="srv_6_b3">Router, switch va tarmoq xavfsizligini
+                  sozlash</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+    <!-- ======================================================================
+         7. EDUCATION & EXPERIENCE (CAREER ROADMAP)
+         ====================================================================== -->
+    <section class="section" id="experience">
+      <div class="container">
+        <!-- Section Header -->
+        <div class="section-header reveal">
+          <h2 class="section-title" data-i18n="exp_title">Ta'lim va Professional Tajriba</h2>
+          <p class="section-subtitle" data-i18n="exp_subtitle">Maktabdan boshlab Bank-moliya akademiyasigacha bo'lgan
+            ta'lim va kasbiy yo'l</p>
+        </div>
+
+        <div class="timeline-grid">
+          <!-- Column 1: Education -->
+          <div class="timeline-column reveal-left delay-1">
+            <h3 class="timeline-column-title">
+              <i class="fa-solid fa-graduation-cap"></i>
+              <span data-i18n="exp_col_edu">Ta'lim yo'nalishi</span>
+            </h3>
+
+            <div class="timeline-flow">
+              <!-- Item 1: School No. 50 -->
+              <div class="timeline-card">
+                <div class="timeline-dot"></div>
+                <div class="timeline-meta">
+                  <span class="timeline-date"><i class="fa-regular fa-calendar"></i> <span data-i18n="edu_3_date">2007 —
+                      2016</span></span>
+                </div>
+                <h4 class="timeline-role" data-i18n="edu_3_title">50-sonli umumta'lim maktabi</h4>
+                <div class="timeline-place" data-i18n="edu_3_place">Qashqadaryo viloyati, Yakkabog' tumani</div>
+                <p class="timeline-text" data-i18n="edu_3_text">
+                  Yakkabog' tumanidagi 50-sonli umumta'lim maktabida 9 yillik o'rta ta'limni muvaffaqiyatli tamomlab,
+                  fanlar asoslarini o'rganganman.
+                </p>
+              </div>
+
+              <!-- Item 2: Yakkabog Vocational College -->
+              <div class="timeline-card">
+                <div class="timeline-dot"></div>
+                <div class="timeline-meta">
+                  <span class="timeline-date"><i class="fa-regular fa-calendar"></i> <span data-i18n="edu_2_date">2016 —
+                      2019</span></span>
+                </div>
+                <h4 class="timeline-role" data-i18n="edu_2_title">Yakkabog' tumani kasb-hunar kolleji</h4>
+                <div class="timeline-place" data-i18n="edu_2_place">Avtotransport yo'nalishi</div>
+                <p class="timeline-text" data-i18n="edu_2_text">
+                  Yakkabog' tumanidagi kasb-hunar kollejida Avtotransport yo'nalishi bo'yicha o'rta-maxsus kasbiy ta'lim
+                  olib, texnik diplomga ega bo'lganman.
+                </p>
+              </div>
+
+              <!-- Item 3: O'zMU -->
+              <div class="timeline-card">
+                <div class="timeline-dot"></div>
+                <div class="timeline-meta">
+                  <span class="timeline-date"><i class="fa-regular fa-calendar"></i> <span data-i18n="edu_1_date">2020 —
+                      2024</span></span>
+                </div>
+                <h4 class="timeline-role" data-i18n="edu_1_title">Mirzo Ulug'bek nomidagi O'zMU</h4>
+                <div class="timeline-place" data-i18n="edu_1_place">Amaliy matematika fakulteti — Axborot xavfsizligi
+                </div>
+                <p class="timeline-text" data-i18n="edu_1_text">
+                  Axborot xavfsizligi, kriptografiya, operatsion tizimlar arxitekturasi, tarmoq protokollari va
+                  algoritmlar bo'yicha tahsil olib, bakalavr diplomini muvaffaqiyatli tamomladim.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 2: Work Experience -->
+          <div class="timeline-column reveal-right delay-2">
+            <h3 class="timeline-column-title">
+              <i class="fa-solid fa-briefcase"></i>
+              <span data-i18n="exp_col_work">Mehnat faoliyati</span>
+            </h3>
+
+            <div class="timeline-flow">
+              <!-- Item 1: Teacher -->
+              <div class="timeline-card">
+                <div class="timeline-dot"></div>
+                <div class="timeline-meta">
+                  <span class="timeline-date"><i class="fa-regular fa-calendar"></i> <span data-i18n="work_3_date">2022
+                      — 2023</span></span>
+                </div>
+                <h4 class="timeline-role" data-i18n="work_3_title">Informatika va Matematika o'qituvchisi</h4>
+                <div class="timeline-place" data-i18n="work_3_place">Toshkent Arxitektura-qurilish universiteti litseyi
+                </div>
+                <p class="timeline-text" data-i18n="work_3_text">
+                  Talabalarga kompyuter tarmoqlari, algoritmlash va zamonaviy axborot texnologiyalarini o'rgatdim.
+                  Texnik muloqot va jamoaviy boshqaruv tajribasini oshirdim.
+                </p>
+              </div>
+
+              <!-- Item 2: DevOps & Web Infrastructure -->
+              <div class="timeline-card">
+                <div class="timeline-dot"></div>
+                <div class="timeline-meta">
+                  <span class="timeline-date"><i class="fa-regular fa-calendar"></i> <span data-i18n="work_2_date">2023
+                      — 2024</span></span>
+                </div>
+                <h4 class="timeline-role" data-i18n="work_2_title">DevOps & Veb Infratuzilma Mutaxassisi</h4>
+                <div class="timeline-place" data-i18n="work_2_place">Frilans & Shartnoma asosidagi loyihalar</div>
+                <p class="timeline-text" data-i18n="work_2_text">
+                  Kompaniyalar va mijozlar uchun serverlarni sozlash (Nginx, SSL, Linux), ilovalarni konteynerlash,
+                  CI/CD quvurlarini o'rnatish va texnik qo'llab-quvvatlash.
+                </p>
+              </div>
+
+              <!-- Item 3: Bank-moliya akademiyasi -->
+              <div class="timeline-card">
+                <div class="timeline-dot"></div>
+                <div class="timeline-meta">
+                  <span class="timeline-date"><i class="fa-regular fa-calendar"></i> <span data-i18n="work_1_date">2024
+                      — Hozirgacha</span></span>
+                </div>
+                <h4 class="timeline-role" data-i18n="work_1_title">Tarmoq Administratori (Network Administrator)</h4>
+                <div class="timeline-place" data-i18n="work_1_place">Bank-moliya akademiyasi (BMA)</div>
+                <p class="timeline-text" data-i18n="work_1_text">
+                  Akademiya korporativ va lokal tarmoqlari boshqaruvi, tarmoq xavfsizligi (Firewall, VLAN, VPN),
+                  serverlar barqarorligi, ma'lumotlar zaxirasi (Backup) va IT infratuzilmaning uzluksiz ishlashini
+                  ta'minlash.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ======================================================================
+         7.5. NETADMIN INTERACTIVE LAB & MINI-GAMES
+         ====================================================================== -->
+    <section class="section" id="netlab">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title" data-i18n="netlab_title">Tarmoq Admini Laboratoriyasi &amp; O'yinlar</h2>
+          <p class="section-subtitle" data-i18n="netlab_subtitle">DDoS hujumlarini qaytaring, RJ-45 kabelni T568B
+            standartida siqing yoki real Linux/Cisco terminalini sinab ko'ring</p>
+        </div>
+
+        <div class="netlab-shell reveal delay-1">
+          <!-- Mode Tabs -->
+          <div class="netlab-tabs" role="tablist">
+            <button type="button" class="netlab-tab active" data-netlab-tab="fiber" role="tab" aria-selected="true">
+              <i class="fa-solid fa-route"></i>
+              <span data-i18n="netlab_tab_fiber">Optika Yo'li</span>
+            </button>
+            <button type="button" class="netlab-tab" data-netlab-tab="cable" role="tab" aria-selected="false">
+              <i class="fa-solid fa-ethernet"></i>
+              <span data-i18n="netlab_tab_cable">RJ-45 Kabel Usta</span>
+            </button>
+            <button type="button" class="netlab-tab" data-netlab-tab="quiz" role="tab" aria-selected="false">
+              <i class="fa-solid fa-truck-medical"></i>
+              <span data-i18n="netlab_tab_quiz">Tarmoq Qutqaruv</span>
+            </button>
+            <button type="button" class="netlab-tab" data-netlab-tab="firewall" role="tab" aria-selected="false">
+              <i class="fa-solid fa-shield-halved"></i>
+              <span data-i18n="netlab_tab_fw">Firewall O'yini</span>
+            </button>
+            <button type="button" class="netlab-tab" data-netlab-tab="blitz" role="tab" aria-selected="false">
+              <i class="fa-solid fa-bolt"></i>
+              <span data-i18n="netlab_tab_blitz">Port Blitz</span>
+            </button>
+            <button type="button" class="netlab-tab" data-netlab-tab="terminal" role="tab" aria-selected="false">
+              <i class="fa-solid fa-terminal"></i>
+              <span data-i18n="netlab_tab_term">SSH Terminal</span>
+            </button>
+          </div>
+
+          <!-- PANEL 1: FIREWALL DEFENDER MINI-GAME -->
+          <div class="netlab-panel" id="panel-firewall">
+            <div class="fw-hud">
+              <div class="fw-stat-pill">
+                <span class="fw-stat-lbl" data-i18n="fw_score_lbl">Ball:</span>
+                <strong id="fw-score">0</strong>
+              </div>
+              <div class="fw-stat-pill fw-combo-pill">
+                <span class="fw-stat-lbl">Combo:</span>
+                <strong id="fw-combo">x1</strong>
+              </div>
+              <div class="fw-stat-pill">
+                <span class="fw-stat-lbl" data-i18n="fw_best_lbl">Rekord:</span>
+                <strong id="fw-best">0</strong>
+              </div>
+              <div class="fw-stat-pill">
+                <span class="fw-stat-lbl" data-i18n="fw_wave_lbl">To'lqin:</span>
+                <strong id="fw-wave">1</strong>
+              </div>
+              <div class="fw-uptime-wrap">
+                <div class="fw-uptime-head">
+                  <span data-i18n="fw_uptime_lbl">Server Uptime</span>
+                  <strong id="fw-uptime-val">100%</strong>
+                </div>
+                <div class="fw-uptime-bar">
+                  <div class="fw-uptime-fill" id="fw-uptime-fill" style="width: 100%;"></div>
+                </div>
+              </div>
+              <button type="button" class="fw-sound-btn" id="fw-sound-btn" aria-label="Sound toggle" title="Sound">
+                <i class="fa-solid fa-volume-high"></i>
+              </button>
+            </div>
+
+            <!-- Active Cyber Defense Abilities -->
+            <div class="fw-abilities">
+              <button type="button" class="fw-skill-btn" id="fw-emp-btn" disabled>
+                <i class="fa-solid fa-burst"></i>
+                <span data-i18n="fw_skill_emp">Fail2Ban EMP</span>
+                <small id="fw-emp-status">0/8</small>
+              </button>
+              <button type="button" class="fw-skill-btn" id="fw-slow-btn" disabled>
+                <i class="fa-solid fa-snowflake"></i>
+                <span data-i18n="fw_skill_slow">Rate Limit (5s)</span>
+                <small id="fw-slow-status">Ready</small>
+              </button>
+            </div>
+
+            <div class="fw-arena-wrap" id="fw-arena-wrap">
+              <canvas id="fw-canvas"></canvas>
+              <div class="fw-overlay" id="fw-overlay">
+                <div class="fw-overlay-card">
+                  <div class="fw-overlay-icon"><i class="fa-solid fa-shield-virus"></i></div>
+                  <h3 id="fw-overlay-title" data-i18n="fw_ready_title">Firewall Mudofaa O'yini</h3>
+                  <p id="fw-overlay-desc" data-i18n="fw_ready_desc">Qizil hujumlarni (DDoS, SQLi, BruteForce) bosib
+                    bloklang! Yashil paketlarni (HTTPS, DNS) serverga o'tkazib yuboring.</p>
+                  <div class="fw-legend">
+                    <span class="legend-bad"><i class="fa-solid fa-bug"></i> <span data-i18n="fw_leg_bad">Qizil = Bosib
+                        bloklang</span></span>
+                    <span class="legend-good"><i class="fa-solid fa-check"></i> <span data-i18n="fw_leg_good">Yashil =
+                        Tegmang</span></span>
+                    <span class="legend-patch"><i class="fa-solid fa-kit-medical"></i> <span
+                        data-i18n="fw_leg_patch">Oltin = +15% Uptime</span></span>
+                    <span class="legend-boss"><i class="fa-solid fa-skull"></i> <span data-i18n="fw_leg_boss">Boss = 3x
+                        zarba</span></span>
+                  </div>
+                  <button type="button" class="btn btn-primary" id="fw-start-btn">
+                    <i class="fa-solid fa-play"></i>
+                    <span data-i18n="fw_start_btn">O'yinni Boshlash</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 2: RJ-45 CRIMPING GAME (T568B / T568A) -->
+          <div class="netlab-panel" id="panel-cable">
+            <div class="cable-topbar">
+              <div class="cable-instruction">
+                <i class="fa-solid fa-hand-pointer"></i>
+                <span data-i18n="cable_hint_action">2 ta simni ketma-ket bosib o'rnini almashtiring va standartga
+                  keltiring!</span>
+              </div>
+              <div class="cable-metrics">
+                <div class="cable-std-switch" role="group">
+                  <button type="button" class="std-btn active" data-std="T568B">T568B</button>
+                  <button type="button" class="std-btn" data-std="T568A">T568A</button>
+                </div>
+                <span class="cable-timer-pill"><i class="fa-regular fa-clock"></i> <span
+                    id="cable-timer">00:00</span></span>
+                <span class="cable-timer-pill cable-best-pill" title="Best Time"><i class="fa-solid fa-trophy"></i>
+                  <span id="cable-best">--</span></span>
+                <button type="button" class="btn btn-outline btn-sm" id="cable-hint-toggle">
+                  <i class="fa-solid fa-lightbulb"></i>
+                  <span data-i18n="cable_btn_hint">Jadval</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="cable-cheatsheet" id="cable-cheatsheet" hidden></div>
+
+            <div class="rj45-board" id="rj45-board">
+              <div class="rj45-plug-head">
+                <span class="plug-label" id="rj45-plug-label">RJ-45 CAT6 (T568B)</span>
+                <div class="tester-leds" id="cable-leds">
+                  <span class="tester-led" data-pin="1">1</span>
+                  <span class="tester-led" data-pin="2">2</span>
+                  <span class="tester-led" data-pin="3">3</span>
+                  <span class="tester-led" data-pin="4">4</span>
+                  <span class="tester-led" data-pin="5">5</span>
+                  <span class="tester-led" data-pin="6">6</span>
+                  <span class="tester-led" data-pin="7">7</span>
+                  <span class="tester-led" data-pin="8">8</span>
+                </div>
+              </div>
+              <div class="wires-grid" id="wires-grid"></div>
+            </div>
+
+            <div class="cable-selected-info" id="cable-selected-info"></div>
+
+            <div class="cable-controls">
+              <button type="button" class="btn btn-primary" id="cable-test-btn">
+                <i class="fa-solid fa-bolt"></i>
+                <span data-i18n="cable_btn_test">Testerda Tekshirish</span>
+              </button>
+              <button type="button" class="btn btn-outline" id="cable-shuffle-btn">
+                <i class="fa-solid fa-shuffle"></i>
+                <span data-i18n="cable_btn_shuffle">Aralashtirish</span>
+              </button>
+              <div class="cable-status-msg" id="cable-status-msg"></div>
+            </div>
+          </div>
+
+          <!-- PANEL 3: INCIDENT TROUBLESHOOTING QUIZ -->
+          <div class="netlab-panel" id="panel-quiz">
+            <div class="quiz-hud">
+              <span class="quiz-progress-badge" id="quiz-progress">1 / 5</span>
+              <span class="quiz-pool-badge" id="quiz-pool-badge">100+</span>
+              <div class="quiz-hud-right">
+                <button type="button" class="quiz-shuffle-btn" id="quiz-shuffle-btn" title="New Random 5">
+                  <i class="fa-solid fa-shuffle"></i>
+                  <span data-i18n="quiz_new5_btn">Yangi 5 ta</span>
+                </button>
+                <span class="quiz-score-badge"><i class="fa-solid fa-star"></i> <span id="quiz-score">0</span></span>
+              </div>
+            </div>
+
+            <!-- Visual Network Topology Status Strip -->
+            <div class="quiz-topo" id="quiz-topo">
+              <div class="topo-node" data-node="pc"><i class="fa-solid fa-laptop"></i><span>Client</span></div>
+              <div class="topo-link"></div>
+              <div class="topo-node" data-node="switch"><i class="fa-solid fa-network-wired"></i><span>Switch</span></div>
+              <div class="topo-link"></div>
+              <div class="topo-node" data-node="router"><i class="fa-solid fa-server"></i><span>Router</span></div>
+              <div class="topo-link"></div>
+              <div class="topo-node" data-node="fw"><i class="fa-solid fa-shield-halved"></i><span>Firewall</span></div>
+              <div class="topo-link"></div>
+              <div class="topo-node" data-node="srv"><i class="fa-solid fa-database"></i><span>Server</span></div>
+            </div>
+
+            <div class="quiz-card" id="quiz-card">
+              <h3 class="quiz-question" id="quiz-question"></h3>
+              <div class="quiz-options" id="quiz-options"></div>
+              <div class="quiz-feedback" id="quiz-feedback" hidden></div>
+              <div class="quiz-actions">
+                <button type="button" class="btn btn-primary" id="quiz-next-btn" hidden>
+                  <span data-i18n="quiz_next_btn">Keyingi muammo</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 4: INTERACTIVE SSH / CISCO / LINUX TERMINAL -->
+          <div class="netlab-panel" id="panel-terminal">
+            <div class="term-window">
+              <div class="term-header">
+                <div class="term-dots">
+                  <span class="dot red"></span>
+                  <span class="dot yellow"></span>
+                  <span class="dot green"></span>
+                </div>
+                <span class="term-title">ssh zafar@bma-core-router — bash / IOS</span>
+                <button type="button" class="term-clear-btn" id="term-clear-btn" title="Clear">
+                  <i class="fa-solid fa-eraser"></i>
+                </button>
+              </div>
+              <div class="term-output" id="term-output"></div>
+              <form class="term-input-row" id="term-form">
+                <span class="term-prompt">zafar@bma:~$</span>
+                <input type="text" id="term-input" class="term-input" autocomplete="off" spellcheck="false"
+                  placeholder="help, traceroute zgulomov.uz, ansible deploy...">
+                <button type="submit" class="term-run-btn" aria-label="Run command">
+                  <i class="fa-solid fa-paper-plane"></i>
+                </button>
+              </form>
+            </div>
+            <div class="term-quick-cmds" id="term-quick-cmds">
+              <button type="button" class="term-chip" data-cmd="help">help</button>
+              <button type="button" class="term-chip" data-cmd="ping zgulomov.uz">ping zgulomov.uz</button>
+              <button type="button" class="term-chip" data-cmd="traceroute zgulomov.uz">traceroute</button>
+              <button type="button" class="term-chip" data-cmd="show ip int brief">show ip int brief</button>
+              <button type="button" class="term-chip" data-cmd="docker ps">docker ps</button>
+              <button type="button" class="term-chip" data-cmd="ansible deploy">ansible deploy</button>
+              <button type="button" class="term-chip" data-cmd="htop">htop</button>
+              <button type="button" class="term-chip" data-cmd="neofetch">neofetch</button>
+            </div>
+          </div>
+
+          <!-- PANEL 5: FIBER ROUTE PUZZLE (OPTIKA YO'LI) -->
+          <div class="netlab-panel active" id="panel-fiber">
+            <div class="fiber-hud">
+              <div class="fw-stat-pill">
+                <span class="fw-stat-lbl" data-i18n="fiber_lvl_lbl">Daraja:</span>
+                <strong id="fiber-level">1</strong>
+              </div>
+              <div class="fw-stat-pill">
+                <span class="fw-stat-lbl" data-i18n="fiber_moves_lbl">Harakat:</span>
+                <strong id="fiber-moves">0</strong>
+              </div>
+              <div class="fiber-hint-txt" id="fiber-status-txt" data-i18n="fiber_hint_txt">ISP Router dan Server gacha optik yo'lni ulang (katakni bosing)</div>
+              <button type="button" class="btn btn-outline btn-sm" id="fiber-new-btn">
+                <i class="fa-solid fa-rotate"></i>
+                <span data-i18n="fiber_new_btn">Yangi xarita</span>
+              </button>
+            </div>
+
+            <div class="fiber-board-wrap">
+              <div class="fiber-endpoint fiber-start"><i class="fa-solid fa-globe"></i> ISP</div>
+              <div class="fiber-grid" id="fiber-grid"></div>
+              <div class="fiber-endpoint fiber-end"><i class="fa-solid fa-server"></i> SRV</div>
+            </div>
+
+            <div class="fiber-actions">
+              <button type="button" class="btn btn-primary" id="fiber-next-btn" hidden>
+                <i class="fa-solid fa-arrow-right"></i>
+                <span data-i18n="fiber_next_btn">Keyingi daraja</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- PANEL 6: PORT & SUBNET BLITZ (45s SPEED CHALLENGE) -->
+          <div class="netlab-panel" id="panel-blitz">
+            <div class="fw-hud">
+              <div class="fw-stat-pill">
+                <span class="fw-stat-lbl" data-i18n="fw_score_lbl">Ball:</span>
+                <strong id="blitz-score">0</strong>
+              </div>
+              <div class="fw-stat-pill fw-combo-pill">
+                <span class="fw-stat-lbl">Combo:</span>
+                <strong id="blitz-combo">x1</strong>
+              </div>
+              <div class="fw-stat-pill">
+                <span class="fw-stat-lbl" data-i18n="fw_best_lbl">Rekord:</span>
+                <strong id="blitz-best">0</strong>
+              </div>
+              <div class="fw-uptime-wrap">
+                <div class="fw-uptime-head">
+                  <span data-i18n="blitz_time_lbl">Qolgan vaqt</span>
+                  <strong id="blitz-time-val">45s</strong>
+                </div>
+                <div class="fw-uptime-bar">
+                  <div class="fw-uptime-fill" id="blitz-time-fill" style="width: 100%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="blitz-stage" id="blitz-stage">
+              <div class="blitz-ready-box" id="blitz-ready-box">
+                <div class="fw-overlay-icon"><i class="fa-solid fa-bolt"></i></div>
+                <h3 id="blitz-ready-title" data-i18n="blitz_ready_title">Port &amp; Subnet Tezkor Sinovi (45s)</h3>
+                <p id="blitz-ready-desc" data-i18n="blitz_ready_desc">45 soniya ichida TCP/UDP portlar va IPv4 subnet maskalarini maksimal tez va to'g'ri toping!</p>
+                <button type="button" class="btn btn-primary" id="blitz-start-btn">
+                  <i class="fa-solid fa-play"></i>
+                  <span data-i18n="blitz_start_btn">Boshlash (45s)</span>
+                </button>
+              </div>
+
+              <div class="blitz-play-box" id="blitz-play-box" hidden>
+                <div class="blitz-category" id="blitz-category">PORT</div>
+                <div class="blitz-prompt" id="blitz-prompt">HTTPS</div>
+                <div class="blitz-options" id="blitz-options"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ======================================================================
+         8. CONTACT SECTION
+         ====================================================================== -->
+    <section class="section" id="contact">
+      <div class="container">
+        <!-- Section Header -->
+        <div class="section-header reveal">
+          <h2 class="section-title" data-i18n="contact_title">Infratuzilma yoki DevOps bo'yicha savollaringiz bormi?
+          </h2>
+          <p class="section-subtitle" data-i18n="contact_subtitle">Yangi loyihalar, tizim optimallashtirish yoki
+            hamkorlik bo'yicha menga istalgan vaqtda yozishingiz mumkin!</p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Contact Info Cards -->
+          <div class="contact-info-cards reveal-left delay-1">
+            <!-- Telegram -->
+            <a href="https://t.me/zafar0830" target="_blank" rel="noopener noreferrer" class="contact-info-card">
+              <div class="contact-icon-box">
+                <i class="fa-brands fa-telegram"></i>
+              </div>
+              <div class="contact-details">
+                <span class="contact-title" data-i18n="contact_telegram_lbl">Telegram</span>
+              </div>
+              <div class="contact-action-arrow">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </div>
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/zafar_0830/" target="_blank" rel="noopener noreferrer"
+              class="contact-info-card">
+              <div class="contact-icon-box">
+                <i class="fa-brands fa-instagram"></i>
+              </div>
+              <div class="contact-details">
+                <span class="contact-title" data-i18n="contact_insta_lbl">Instagram</span>
+              </div>
+              <div class="contact-action-arrow">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </div>
+            </a>
+
+            <!-- Phone -->
+            <a href="tel:+998942990830" class="contact-info-card">
+              <div class="contact-icon-box">
+                <i class="fa-solid fa-phone"></i>
+              </div>
+              <div class="contact-details">
+                <span class="contact-title" data-i18n="contact_phone_lbl">Telefon</span>
+              </div>
+              <div class="contact-action-arrow">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </div>
+            </a>
+
+            <!-- Email -->
+            <a href="mailto:zgulomov763@gmail.com" class="contact-info-card">
+              <div class="contact-icon-box">
+                <i class="fa-solid fa-envelope"></i>
+              </div>
+              <div class="contact-details">
+                <span class="contact-title" data-i18n="contact_email_lbl">Elektron pochta</span>
+              </div>
+              <div class="contact-action-arrow">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </div>
+            </a>
+
+            <!-- Location & Workplace -->
+            <div class="contact-info-card">
+              <div class="contact-icon-box">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div class="contact-details">
+                <span class="contact-title" data-i18n="contact_loc_lbl">Hozirgi manzil</span>
+                <span class="contact-subtext" data-i18n="contact_loc_val">Toshkent shahri, Yashnobod tumani (Bank-moliya
+                  akademiyasi)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form Card -->
+          <div class="contact-form-card glass-card reveal-right delay-2">
+            <h3 style="font-size: 1.35rem; font-weight: 700; margin-bottom: 1.5rem;" data-i18n="contact_form_title">
+              Xabar yuborish</h3>
+            <form id="contact-form">
+              <div class="form-grid">
+                <!-- Name -->
+                <div class="form-group">
+                  <label class="form-label" for="contact-name" data-i18n="form_name_lbl">Ismingiz</label>
+                  <input type="text" id="contact-name" class="form-input" placeholder="Masalan: Jasur Aliyev"
+                    data-i18n="form_name_ph" required>
+                </div>
+
+                <!-- Subject -->
+                <div class="form-group">
+                  <label class="form-label" for="contact-subject" data-i18n="form_subj_lbl">Mavzu</label>
+                  <input type="text" id="contact-subject" class="form-input" placeholder="Veb-sayt / Server / Taklif"
+                    data-i18n="form_subj_ph">
+                </div>
+
+                <!-- Message -->
+                <div class="form-group full-width">
+                  <label class="form-label" for="contact-message" data-i18n="form_msg_lbl">Xabaringiz</label>
+                  <textarea id="contact-message" class="form-textarea"
+                    placeholder="Loyiha yoki taklif haqida qisqacha ma'lumot bering..." data-i18n="form_msg_ph"
+                    required></textarea>
+                </div>
+              </div>
+
+              <button type="submit" id="contact-submit-btn" class="btn btn-primary" style="width: 100%;">
+                <i class="fa-brands fa-telegram"></i>
+                <span data-i18n="btn_submit">Telegram orqali yuborish</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-text">
+        <span data-i18n="footer_copy">© 2026 Barcha huquqlar himoyalangan. Zafar G'ulomov — DevOps Engineer & Network
+          Administrator.</span>
+      </div>
+
+      <div class="social-links">
+        <a href="https://t.me/zafar0830" target="_blank" rel="noopener noreferrer" class="social-link" title="Telegram">
+          <i class="fa-brands fa-telegram"></i>
+        </a>
+        <a href="https://www.instagram.com/zafar_0830/" target="_blank" rel="noopener noreferrer" class="social-link"
+          title="Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="https://github.com/zgulomov763" target="_blank" rel="noopener noreferrer" class="social-link"
+          title="GitHub">
+          <i class="fa-brands fa-github"></i>
+        </a>
+        <a href="mailto:zgulomov763@gmail.com" class="social-link" title="Email">
+          <i class="fa-solid fa-envelope"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ========================================================================
+       INTERACTIVE RESUME / CV MODAL
+       ======================================================================== -->
+  <div class="modal-overlay" id="cv-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h3 data-i18n="cv_modal_title">Zafar G'ulomov — Rezyume / CV</h3>
+          <p data-i18n="cv_modal_subtitle">DevOps Engineer & Network Administrator</p>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-primary btn-sm" onclick="window.print()">
+            <i class="fa-solid fa-print"></i> <span data-i18n="cv_print_btn">Chop etish / PDF saqlash</span>
+          </button>
+          <button class="modal-close-btn" id="close-cv-btn" aria-label="Yopish">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <!-- CV Header -->
+        <div class="cv-header">
+          <div>
+            <h2 class="cv-name">Zafar G'ulomov</h2>
+            <p class="cv-role">DevOps Engineer & Tarmoq Administratori</p>
+            <p style="margin-top: 0.35rem; color: var(--text-muted); font-size: 0.9rem;">
+              Toshkent shahri, Yashnobod tumani | Tug'ilgan: 2001-yil 30-avgust (Qashqadaryo, Yakkabog')
+            </p>
+          </div>
+          <div class="cv-contacts">
+            <span><i class="fa-brands fa-telegram"></i> @zafar0830</span>
+            <span><i class="fa-solid fa-phone"></i> +998 94 299 08 30</span>
+            <span><i class="fa-solid fa-envelope"></i> zgulomov763@gmail.com</span>
+            <span><i class="fa-brands fa-instagram"></i> <a href="https://www.instagram.com/zafar_0830/" target="_blank"
+                rel="noopener noreferrer">@zafar_0830</a></span>
+          </div>
+        </div>
+
+        <!-- Experience -->
+        <div class="cv-section">
+          <h3 class="cv-section-title"><i class="fa-solid fa-briefcase"></i> Mehnat Faoliyati (Work Experience)</h3>
+
+          <div class="cv-item">
+            <div class="cv-item-header">
+              <span>Informatika va Matematika O'qituvchisi</span>
+              <span>2022 — 2023</span>
+            </div>
+            <div class="cv-item-sub">Toshkent Arxitektura-qurilish universiteti litseyi</div>
+            <p>Algoritmlash, tarmoq asoslari va amaliy matematikani o'qitish.</p>
+          </div>
+
+          <div class="cv-item">
+            <div class="cv-item-header">
+              <span>DevOps & Veb Infratuzilma Mutaxassisi</span>
+              <span>2023 — 2024</span>
+            </div>
+            <div class="cv-item-sub">Frilans & Shartnoma asosida</div>
+            <p>Linux serverlar sozlash (Nginx, SSL/TLS, DNS), ilovalarni Docker orqali konteynerlash, CI/CD quvurlarini
+              o'rnatish hamda mijozlar serverlarini optimallashtirish.</p>
+          </div>
+
+          <div class="cv-item">
+            <div class="cv-item-header">
+              <span>Tarmoq Administratori (Network Administrator)</span>
+              <span>2024 — Hozirgacha</span>
+            </div>
+            <div class="cv-item-sub">Bank-moliya akademiyasi (BMA), Toshkent</div>
+            <p>Akademiya korporativ va lokal tarmoqlari ma'muriyati, xavfsizlik devorlari (pfSense, OPNsense, iptables),
+              VLAN/VPN sozlash, serverlar barqarorligi (Uptime 99.9%), avtomatlashtirilgan zaxiralash (Backup) va IT
+              infratuzilmani boshqarish.</p>
+          </div>
+        </div>
+
+        <!-- Education -->
+        <div class="cv-section">
+          <h3 class="cv-section-title"><i class="fa-solid fa-graduation-cap"></i> Ta'lim (Education)</h3>
+
+          <div class="cv-item">
+            <div class="cv-item-header">
+              <span>50-sonli umumta'lim maktabi</span>
+              <span>2007 — 2016</span>
+            </div>
+            <div class="cv-item-sub">Qashqadaryo viloyati, Yakkabog' tumani</div>
+          </div>
+
+          <div class="cv-item">
+            <div class="cv-item-header">
+              <span>Yakkabog' tumani kasb-hunar kolleji</span>
+              <span>2016 — 2019</span>
+            </div>
+            <div class="cv-item-sub">Avtotransport yo'nalishi (O'rta-maxsus diplom)</div>
+          </div>
+
+          <div class="cv-item">
+            <div class="cv-item-header">
+              <span>Mirzo Ulug'bek nomidagi O'zbekiston Milliy universiteti (O'zMU)</span>
+              <span>2020 — 2024</span>
+            </div>
+            <div class="cv-item-sub">Amaliy matematika fakulteti — Axborot xavfsizligi yo'nalishi (Bakalavr diplomi)
+            </div>
+            <p>Kriptografiya, tarmoq xavfsizligi, operatsion tizimlar arxitekturasi va axborot himoyasi.</p>
+          </div>
+        </div>
+
+        <!-- Technical Skills -->
+        <div class="cv-section">
+          <h3 class="cv-section-title"><i class="fa-solid fa-code"></i> Texnologik Ko'nikmalar (Tech Stack)</h3>
+          <div class="cv-skills-tags">
+            <span class="cv-tag">Linux (RHEL / Debian / Ubuntu)</span>
+            <span class="cv-tag">Bash Scripting</span>
+            <span class="cv-tag">Python Scripting</span>
+            <span class="cv-tag">Ansible (IaC)</span>
+            <span class="cv-tag">Docker & Dockerfile</span>
+            <span class="cv-tag">docker-compose</span>
+            <span class="cv-tag">Podman</span>
+            <span class="cv-tag">Kubernetes (K8s)</span>
+            <span class="cv-tag">Helm Charts</span>
+            <span class="cv-tag">GitLab CI/CD</span>
+            <span class="cv-tag">ArgoCD</span>
+            <span class="cv-tag">Harbor Registry</span>
+            <span class="cv-tag">Prometheus</span>
+            <span class="cv-tag">Grafana</span>
+            <span class="cv-tag">Grafana Loki</span>
+            <span class="cv-tag">Alertmanager</span>
+            <span class="cv-tag">OPNsense & pfSense</span>
+            <span class="cv-tag">iptables & Firewall</span>
+            <span class="cv-tag">HAProxy & Keepalived</span>
+            <span class="cv-tag">Nginx Web Server</span>
+            <span class="cv-tag">Bind9 DNS</span>
+            <span class="cv-tag">Proxmox VE & VMware ESXi</span>
+            <span class="cv-tag">RAID, LVM & NFS</span>
+            <span class="cv-tag">MySQL & PostgreSQL</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Scroll to Top Floating Button -->
+  <button class="scroll-top-btn" id="scroll-top-btn" title="Yuqoriga" aria-label="Yuqoriga qaytish">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- Interactive Toast Notification -->
+  <div class="toast-container" id="toast-container">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toast-message">Nusxalandi!</span>
+  </div>
+
+  <!-- Quiz Question Pool (100 Real NetAdmin Scenarios) & Main JavaScript File -->
+  <script src="./quiz-data.js?v=20261112_08"></script>
+  <script src="./script.js?v=20261112_08"></script>
+</body>
+
+</html>

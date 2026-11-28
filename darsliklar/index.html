@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>DevOps & Linux Darsliklar Hubi | Zafar G'ulomov</title>
+  
+  <!-- Anti-cache meta headers -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="./style.css?v=20261119_07">
+</head>
+<body>
+
+  <!-- ======================================================================
+       TOP STICKY NAVBAR
+       Left: [ ☰ ] [ 🐳 Zafar.DevOps ]
+       Right: [ 🌙 ] [ ⬅️ ] (No 'Portfolio' word, pure icon buttons!)
+       ====================================================================== -->
+  <header class="top-header" id="top-header">
+    <div class="header-left">
+      <button class="btn-icon mobile-menu-btn" id="mobile-toggle" aria-label="Menyu" style="display: none;">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <a href="#bolimlar" class="brand-logo" onclick="showCategories(event)">
+        <div class="logo-icon"><i class="fa-brands fa-docker"></i></div>
+        <span class="logo-text">Zafar<span class="logo-accent">.DevOps</span></span>
+        <span class="logo-badge">DARSLIKLAR</span>
+      </a>
+
+      <!-- Desktop Breadcrumb Buttons (Hidden on mobile) -->
+      <button class="btn-nav-action" id="back-to-hub-btn" style="display: none;" onclick="showCategories(event)">
+        <i class="fa-solid fa-layer-group"></i>
+        <span>Bo'limlar</span>
+      </button>
+      <button class="btn-nav-action" id="back-to-syllabus-btn" style="display: none;" onclick="showSyllabus(event)">
+        <i class="fa-solid fa-list-check"></i>
+        <span id="syllabus-btn-label">Darslar</span>
+      </button>
+    </div>
+
+    <div class="header-right">
+      <!-- Course Progress Pill (Desktop only) -->
+      <div class="progress-container" id="course-progress-container" style="display: none;">
+        <span class="prog-label">O'qilgan:</span>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="course-progress-bar" style="width: 0%;"></div>
+        </div>
+        <span class="prog-percent" id="course-progress-text">0/15 (0%)</span>
+      </div>
+
+      <!-- Theme Switcher (Icon Button) -->
+      <button class="btn-icon" id="theme-toggle" aria-label="Mavzu" title="Mavzuni almashtirish">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+
+      <!-- Return to Main Site (Clean Icon Button - NO 'Portfolio' text!) -->
+      <a href="https://zgulomov.uz" class="btn-icon" aria-label="Bosh sahifa" title="Bosh sahifaga qaytish">
+        <i class="fa-solid fa-arrow-left"></i>
+      </a>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       VIEW 1: CATEGORIES HUB (BO'LIMLAR BO'YICHA KARTALAR)
+       ====================================================================== -->
+  <div class="hub-container" id="hub-view">
+    <div class="hub-hero">
+      <div class="hub-hero-badge">AMALIY QO'LLANMALAR HUBI</div>
+      <h1 class="hub-hero-title">DevOps & Tizim Ma'murligi <span class="gradient-text">Darsliklari</span></h1>
+      <p class="hub-hero-subtitle">
+        Noldan production darajasigacha: chuqur nazariya, real buyruqlar tahlili, mustaqil topshiriqlar va tayyor yechimlar. O'rganish uchun kerakli bo'limni tanlang:
+      </p>
+    </div>
+
+    <!-- Category Cards Grid -->
+    <div class="hub-grid" id="hub-grid">
+      <!-- Rendered dynamically by script.js from BOLIMLAR -->
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       VIEW 2: COURSE SYLLABUS (DARSLAR TARTIBLI RO'YXATI: 1-DARS, 2-DARS...)
+       ====================================================================== -->
+  <div class="syllabus-container" id="syllabus-view" style="display: none;">
+    <div class="syllabus-header">
+      <button class="btn-subtle" onclick="showCategories(event)">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>Barcha Bo'limlarga Qaytish</span>
+      </button>
+
+      <div class="syllabus-badge" id="syllabus-badge">DOCKER & KONTEYNERIZATSIYA KURSI</div>
+      <h1 class="syllabus-title" id="syllabus-title">15 Ta Darsliklar Rejasi</h1>
+      <p class="syllabus-desc" id="syllabus-desc">
+        Quyida barcha darslar tartiblangan. Har bir dars nazariya, bayroqlar anatomiyasi, amaliyot, real xatolar tahlili va yechimli topshiriqdan iborat. O'rganishni boshlash uchun darsni tanlang:
+      </p>
+
+      <div class="syllabus-stats-bar">
+        <div class="s-stat"><i class="fa-solid fa-book-open"></i> <span id="stat-lessons-count">15 ta Dars</span></div>
+        <div class="s-stat"><i class="fa-solid fa-terminal"></i> <span id="stat-commands-count">60+ Buyruq</span></div>
+        <div class="s-stat"><i class="fa-solid fa-flask"></i> <span id="stat-labs-count">15 ta Lab + Yechim</span></div>
+        <div class="s-stat"><i class="fa-solid fa-circle-check"></i> <span id="stat-read-count" style="color: var(--emerald); font-weight: 700;">O'qilgan: 0/15 (0%)</span></div>
+      </div>
+
+      <!-- Semester Filter Tabs (Linux uchun) -->
+      <div class="syllabus-filters" id="syllabus-filters" style="display: none;">
+        <!-- Rendered by script.js -->
+      </div>
+    </div>
+
+    <!-- Syllabus Cards List (1-dars, 2-dars...) -->
+    <div class="lessons-syllabus-list" id="syllabus-list">
+      <!-- Rendered dynamically by script.js -->
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       VIEW 3: LESSON PLAYER VIEW (DARS O'QISH VA KODLAR)
+       ====================================================================== -->
+  <!-- Sidebar Backdrop for Mobile Drawer -->
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <div class="docs-layout" id="course-view" style="display: none;">
+    <!-- Left Sidebar: All Lessons Navigation -->
+    <aside class="docs-sidebar">
+      <div class="sidebar-search-box">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" id="sidebar-search" placeholder="Mavzuni qidirish..." aria-label="Qidiruv">
+      </div>
+
+      <div class="sidebar-meta-info">
+        <span class="sidebar-course-name" id="sidebar-course-title">Darslar Ro'yxati</span>
+        <span class="sidebar-lesson-count" id="lesson-count-badge">0 ta</span>
+      </div>
+
+      <ul class="lesson-list" id="lesson-list">
+        <!-- Rendered by script.js -->
+      </ul>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="docs-main">
+      <div id="lesson-content">
+        <!-- Rendered by script.js -->
+      </div>
+    </main>
+
+    <!-- Right Table of Contents (Desktop only) -->
+    <aside class="docs-toc">
+      <div class="toc-title">Ushbu darsda:</div>
+      <ul class="toc-list">
+        <li><a href="#section-theory" class="toc-link">1. Nazariy Asos</a></li>
+        <li><a href="#section-commands" class="toc-link">2. Buyruqlar Tahlili</a></li>
+        <li><a href="#section-practice" class="toc-link">3. Amaliy Kodlar</a></li>
+        <li><a href="#section-errors" class="toc-link">4. Xatolar va Yechimlar</a></li>
+        <li><a href="#section-homework" class="toc-link">5. Mustaqil Topshiriq</a></li>
+        <li><a href="#section-solution" class="toc-link">6. Topshiriq Yechimi</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- Scripts -->
+  <script src="./darslar-data.js?v=20261119_07"></script>
+  <script src="./script.js?v=20261119_07"></script>
+</body>
+</html>
