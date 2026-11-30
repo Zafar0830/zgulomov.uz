@@ -1159,7 +1159,25 @@ function initTocNavigation() {
 }
 
 function initScrollSpy() {
+  const courseView = document.getElementById('course-view');
+  const topHeader = document.getElementById('top-header');
+
+  const updateFixedPanelPosition = () => {
+    if (currentView !== 'course' || !courseView) return;
+    if (window.innerWidth <= 900) {
+      courseView.style.removeProperty('--panel-top');
+      return;
+    }
+
+    const headerBottom = topHeader ? topHeader.getBoundingClientRect().bottom : 0;
+    courseView.style.setProperty('--panel-top', `${Math.max(0, headerBottom)}px`);
+  };
+
+  updateFixedPanelPosition();
+  window.addEventListener('resize', updateFixedPanelPosition, { passive: true });
+
   window.addEventListener('scroll', () => {
+    updateFixedPanelPosition();
     if (currentView !== 'course') return;
     const sections = document.querySelectorAll('.lesson-section');
     const tocLinks = document.querySelectorAll('.toc-link');

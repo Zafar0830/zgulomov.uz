@@ -836,10 +836,10 @@ html, body {
   overflow-y: auto;
   overflow-x: hidden;
   overscroll-behavior: contain;
-  height: calc(100vh - var(--header-h));
+  height: calc(100vh - var(--panel-top, var(--header-h)));
   position: fixed;
   left: 0;
-  top: var(--header-h);
+  top: var(--panel-top, var(--header-h));
   align-self: flex-start;
 }
 
@@ -1880,9 +1880,9 @@ html, body {
   flex-shrink: 0;
   position: fixed;
   right: 0;
-  top: calc(var(--header-h) + 1.5rem);
+  top: var(--panel-top, var(--header-h));
   height: fit-content;
-  max-height: calc(100vh - var(--header-h) - 3rem);
+  max-height: calc(100vh - var(--panel-top, var(--header-h)));
   overflow-y: auto;
   overflow-x: hidden;
   overscroll-behavior: contain;
